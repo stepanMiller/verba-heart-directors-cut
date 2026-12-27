@@ -9,11 +9,11 @@
 <link rel="preload" href="assets/type0.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/type1.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/cover.webp" as="image">
-<link rel="stylesheet" href="visual.css?v=2">
-<script defer src="assets/wave.js"></script><script defer src="show.js?v=2"></script>
+<link rel="stylesheet" href="visual.css?v=3">
+<script defer src="assets/wave.js"></script><script defer src="show.js?v=3"></script>
 </head><body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<symbol id="arr" viewBox="0 0 24 24"><path d="M2 12h19M14 5l7 7-7 7"/></symbol>
+
 <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
 <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
 <symbol id="play" viewBox="0 0 24 24"><path d="M6 4l13 8-13 8z" fill="currentColor"/></symbol>
@@ -32,7 +32,7 @@
 <p class="lead">Как понять свой сердечно-сосудистый риск и научиться им управлять</p></div>
 <div class="visual"><div class="plate"><img src="assets/cover.webp" alt="Женщина в мягком свете. В проекции грудной клетки видно сердце." fetchpriority="high"></div></div>
 <div class="controls"><div class="speaker"><strong>Кондальская Юлия Олеговна</strong>Врач-терапевт, кардиолог<br>Заместитель главного врача по медицинской части</div>
-<button class="cta" data-go="1">Начать лекцию <svg><use href="#arr"/></svg></button></div>
+<button class="cta" data-go="1">Начать лекцию </button></div>
 </section>
 <section id="coronary" data-name="Кровоток в сердце" class="night" aria-labelledby="t1">
 <div class="copy"><p class="kicker">Коронарный кровоток</p>
@@ -80,10 +80,10 @@
 <div class="visual"><div class="plate"><img loading="lazy" src="assets/diag2.webp" alt="Датчик УЗИ сердца"></div></div>
 <div class="controls"><div class="choices" role="group" aria-label="Метод исследования"><button data-test="0">ЭКГ</button><button data-test="1">Холтер</button><button data-test="2">ЭхоКГ</button><button data-test="3">СМАД</button><button data-test="4">VaSera / CAVI</button></div>
 <div aria-live="polite" class="result"><h3></h3><p class="answer"></p></div>
-<button class="plain" id="end">Обсудить с врачом <svg><use href="#arr"/></svg></button></div>
+<button class="plain" id="end">Обсудить с врачом </button></div>
 </section>
 </main>
 <footer><div class="edition">Версия для обсуждения</div><div class="dots" aria-label="Навигация по сценам"></div>
-<div class="nav"><button id="prev" class="round" aria-label="Предыдущая сцена"><svg><use href="#arr"/></svg></button><span id="current">01</span><span class="total"> / 07</span><button id="next" class="round" aria-label="Следующая сцена"><svg><use href="#arr"/></svg></button></div></footer>
+<div class="nav"><button id="prev" class="step-nav" aria-label="Предыдущая сцена">Назад</button><span id="current">01</span><span class="total"> / 07</span><button id="next" class="step-nav" aria-label="Следующая сцена">Далее</button></div></footer>
 <dialog aria-labelledby="panelTitle"><button aria-label="Закрыть" class="round" id="exit"><svg><use href="#close"/></svg></button><h2 id="panelTitle"></h2><div id="details"></div></dialog>
 </body></html>

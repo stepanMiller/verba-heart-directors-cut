@@ -133,7 +133,7 @@ function sync(){
  if(now===i)return;
  now=i;tone();$('#current').textContent=pad(i+1);$('#prev').disabled=i===0;
  label($('#next'),i===6?'Вернуться к обложке':'Следующая сцена');
- $('#next').style.transform=i===6?'rotate(-90deg)':'';
+ $('#next').textContent=i===6?'К началу':'Далее';
  $$('.dots button').forEach((b,k)=>{if(k===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
  if(!moving&&(scrollY>1||location.hash))history.replaceState(null,'','#'+sections[i].id);
 }

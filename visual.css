@@ -27,8 +27,9 @@ nav{margin-left:auto;gap:.7vw}
 nav button{min-width:44px}
 #index{margin-right:1vw}
 .round{width:clamp(44px,3.6vw,68px);aspect-ratio:1;border:1px solid var(--line);border-radius:50%}
-#prev{transform:rotate(180deg);margin-right:1.4rem}
-#next{margin-left:1.4rem;background:var(--accent);color:var(--bg);border:0}
+#prev{margin-right:clamp(.65rem,1.3vw,1.4rem)}
+#next{margin-left:clamp(.65rem,1.3vw,1.4rem);color:var(--accent)}
+.step-nav{padding:0 .18em;min-height:44px;font-size:var(--small);border:0;background:none}.step-nav:not(:disabled):hover{text-decoration:underline;text-underline-offset:.3em}.step-nav:disabled{opacity:.34}
 .nav{font-size:var(--small);font-variant-numeric:tabular-nums;font-weight:700}
 .total{margin-left:.4em;color:var(--muted);white-space:pre}
 .edition{letter-spacing:.1em;color:var(--muted);font-size:clamp(10px,.8*var(--u),15px)}
@@ -129,7 +130,7 @@ dialog h2{font-size:clamp(38px,3.7vw,60px);padding-right:35px;margin-bottom:.65e
 #details span{font-size:.8em;margin-right:1em}
 #details p{margin-top:1em}
 #details a{color:var(--accent);text-underline-offset:.2em}
-@media(hover:hover){button:not(:disabled):hover{color:var(--accent)}.cta:hover,#next:hover{background:#831a28;color:white}.cta:hover svg{transform:translateX(4px)}.round:hover,.switch button:hover,.choices button:hover{border-color:var(--accent);background:var(--ghost)}.dots button:hover:after{background:var(--accent)}}
+@media(hover:hover){button:not(:disabled):hover{color:var(--accent)}.cta:hover{background:#831a28;color:white}.round:hover,.switch button:hover,.choices button:hover{border-color:var(--accent);background:var(--ghost)}.dots button:hover:after{background:var(--accent)}}
 html.still *{animation-play-state:paused!important;transition-duration:0s!important}
 html.still .loss{animation:none!important}
 section:not(.live) *{animation-play-state:paused!important}

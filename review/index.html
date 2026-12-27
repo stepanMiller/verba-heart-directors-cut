@@ -14,7 +14,7 @@ section{border-top:1px solid #412c2733;margin-top:4vw;padding-top:2.3vw}.pair{di
 details{padding-top:1.2em;color:#a31d2a}summary{cursor:pointer}details img{margin-top:1em;max-width:1100px}.jump{white-space:nowrap;font-size:.9em}
 @media(max-width:760px){.pair{grid-template-columns:1fr;gap:19px}section{padding-top:22px;margin-top:40px}.top{display:block}.jump{display:inline-block;margin-bottom:14px}nav{font-size:14px}h1{margin-top:34px}body{padding-bottom:45px}}
 </style></head><body>
-<nav><b>VERBA · Heart</b><a href="../">Открыть прототип ↗</a></nav>
+<nav><b>VERBA · Heart</b><a href="../">Открыть прототип</a></nav>
 <span class="label">MILLER Studio · Режиссёрская версия</span>
 <h1>Семь сцен <em>до и после</em></h1>
 <p>Слева исходная лекция Юлии Кондальской, справа экспериментальная редакция. На телефоне кадры идут один под другим. Каждый снимок можно открыть в полном размере.</p>
@@ -27,7 +27,7 @@ details{padding-top:1.2em;color:#a31d2a}summary{cursor:pointer}details img{margi
 <li>Согласовать условную амплитуду и момент прихода двух пульсовых волн. Это схема распространения давления, без измерения скорости крови.</li>
 <li>Проверить место закупорки мозговой артерии, условную зону ишемии и формулировку о вызове скорой помощи для аудитории в России.</li>
 <li>Сверить показания к пяти исследованиям, ограничения CAVI и место метода в профилактической консультации.</li></ul>
-<p><a href="https://github.com/stepanMiller/verba-heart-directors-cut#clinical">Источники и ограничения визуализаций ↗</a></p></section>
+<p><a href="https://github.com/stepanMiller/verba-heart-directors-cut#clinical">Источники и ограничения визуализаций</a></p></section>
 <script>
 const scenes=[
  [1,'start','От портрета к анатомии','Знакомая героиня остаётся в центре истории. Через ткань свитера проступает сердце, которое в следующей сцене занимает почти весь экран.'],
@@ -40,5 +40,5 @@ const scenes=[
 ];
 function img(src,alt){return '<a href="'+src+'.jpg"><img loading="lazy" width="1440" height="900" src="'+src+'.jpg" alt="'+alt+'"></a>'}
 const fmt=n=>String(n).padStart(2,'0')
-document.querySelector('main').innerHTML=scenes.map(([n,id,title,lead,extra,caption],i)=>'<section id="'+id+'"><div class="top"><h2><em>'+fmt(i+1)+'</em> '+title+'</h2><a class="jump" href="../#'+id+'">Открыть сцену ↗</a></div><p>'+lead+'</p><div class="pair"><figure><figcaption>Оригинал · '+fmt(n)+'</figcaption>'+img('old-'+n,title+', оригинал')+'</figure><figure><figcaption>Прототип · '+fmt(i+1)+'</figcaption>'+img('new-'+i,title+', прототип')+'</figure></div>'+(extra?'<details><summary>'+caption+'</summary>'+img('new-'+extra,caption)+'</details>':'')+'</section>').join('')
+document.querySelector('main').innerHTML=scenes.map(([n,id,title,lead,extra,caption],i)=>'<section id="'+id+'"><div class="top"><h2><em>'+fmt(i+1)+'</em> '+title+'</h2><a class="jump" href="../#'+id+'">Открыть сцену</a></div><p>'+lead+'</p><div class="pair"><figure><figcaption>Оригинал · '+fmt(n)+'</figcaption>'+img('old-'+n,title+', оригинал')+'</figure><figure><figcaption>Прототип · '+fmt(i+1)+'</figcaption>'+img('new-'+i,title+', прототип')+'</figure></div>'+(extra?'<details><summary>'+caption+'</summary>'+img('new-'+extra,caption)+'</details>':'')+'</section>').join('')
 </script></body></html>
