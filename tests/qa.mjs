@@ -45,6 +45,26 @@ async function testView([w,h,m]){
     await loc('dialog[open] #exit').tap()
     await loc('dialog').waitFor({state:'hidden'})
   }
+  // Cover film uses the same modal and leaves the lecture position intact.
+  if([1440,390,844,820,1180].includes(w)){
+    assert.equal(await loc('video').count(),0)
+    await loc('#watchIntro').click()
+    await loc('dialog[open] #introFilm').waitFor({state:'visible'})
+    const video=loc('#introFilm')
+    const bounds=await video.boundingBox()
+    assert.ok(bounds.width<=w+1&&bounds.height<=h+1&&bounds.width>100&&bounds.height>60,'Video not fitted to screen')
+    assert.equal(await video.getAttribute('playsinline'),'')
+    const mediaStatus=await video.evaluate(v=>v.canPlayType('video/mp4; codecs="avc1.64001f, mp4a.40.2"'))
+    if(mediaStatus){
+      await p.waitForFunction(()=>{const v=document.querySelector('#introFilm');return v?.currentTime>0.1&&!v.paused},null,{timeout:12000})
+      assert.ok(Math.abs(await video.evaluate(v=>v.duration)-52.5)<.15,'Unexpected film duration')
+      console.log(w,'intro playback passed')
+    }else console.log(w,'intro modal passed, H264 unavailable in this runner')
+    await loc('dialog[open] #exit').click()
+    await loc('dialog').waitFor({state:'hidden'})
+    await p.waitForFunction(()=>!document.querySelector('#introFilm'))
+    await p.waitForFunction(()=>document.querySelector('#current').textContent==='01')
+  }
   const heights=[]
   const waitAt=async id=>{
     await p.waitForFunction(([id,index])=>Math.abs(document.getElementById(id).getBoundingClientRect().top)<=2

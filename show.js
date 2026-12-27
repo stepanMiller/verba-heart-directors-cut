@@ -198,11 +198,23 @@ document.addEventListener('keydown',e=>{
  if(n!==undefined){e.preventDefault();go(n)}
 });
 function show(title,html){
+ panel.classList.remove('film-panel');
  $('#panelTitle').textContent=title;$('#details').innerHTML=html;panel.showModal();panel.scrollTop=0;
 }
 panel.onclick=e=>{if(e.target===panel&&!(e.offsetX>=0&&e.offsetX<=panel.offsetWidth&&e.offsetY>=0&&e.offsetY<=panel.offsetHeight))panel.close()};
 $('#exit').onclick=()=>panel.close();
-panel.onclose=()=>play(playing);
+panel.onclose=()=>{
+ const video=$('video',panel);
+ if(video){video.pause();video.removeAttribute('src');video.load();$('#details').textContent='';}
+ panel.classList.remove('film-panel');
+ play(playing);
+};
+$('#watchIntro').onclick=()=>{
+ show('Сердце до симптомов','<video id="introFilm" controls playsinline preload="metadata" src="assets/verba-heart-intro.mp4" aria-label="Вступительный фильм VERBA Heart"></video>');
+ panel.classList.add('film-panel');
+ const video=$('#introFilm');
+ video.play().catch(()=>{}); // On devices requiring a further gesture, native video controls are available.
+};
 $('#index').onclick=()=>show('Сцены',sections.map((s,i)=>'<button data-go="'+i+'" '+(i===now?'aria-current="step"':'')+'><span>'+pad(i+1)+'</span>'+s.dataset.name+'</button>').join('')+'<p class="fine">Юлия Кондальская · VERBA<br>Учебные иллюстрации. Версия для обсуждения с врачом. Не заменяет консультацию.</p><p class="fine"><a href="review/">Скриншоты и сравнение</a></p>');
 $('#end').onclick=()=>show('На приёме', '<p>Какие факторы риска важны именно для меня?</p><p>На какой вопрос ответит это исследование?</p><p>Как его результат изменит наши дальнейшие действия?</p><p class="fine">Юлия Кондальская · VERBA<br>Экспериментальная редакция для обсуждения. Материал не заменяет медицинскую консультацию.</p><button class="cta" data-go="0">К началу лекции</button>');
 
