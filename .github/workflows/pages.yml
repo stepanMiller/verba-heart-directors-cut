@@ -30,6 +30,23 @@ jobs:
           test "$(find review -iname '*.jpg' | wc -l)" -eq 17
           mkdir _site
           cp -r assets review index.html show.js visual.css _site/
+      # Only static files from the version checked in both browser engines.
+      # Revert this workflow change to remove the extra publication.
+      - uses: actions/checkout@v6
+        with:
+          ref: 9a78a1f81192742eda8823fc5b8467dc81a45252
+          path: reviewed
+          persist-credentials: false
+      - name: Add the pinned review under /prevention/ and preserve the existing lecture
+        run: |
+          mkdir _site/prevention
+          cp -r reviewed/{assets,review,index.html,show.js,visual.css} _site/prevention/
+          git -C reviewed rev-parse HEAD > _site/prevention/revision.txt
+          diff -qr assets _site/assets
+          diff -qr review _site/review
+          for file in index.html visual.css show.js; do cmp "$file" "_site/$file"; done
+          grep -q 'id="estimate"' _site/prevention/index.html
+          test "$(grep -o '<img ' _site/prevention/review/index.html | wc -l)" -eq 26
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
@@ -44,3 +61,17 @@ jobs:
           grep -q 'Сердце до симптомов' /tmp/main.html
           curl -fsSL --retry 6 --retry-delay 4 --retry-all-errors "${URL}review/" -o /tmp/compare.html
           grep -q 'Семь сцен' /tmp/compare.html
+
+      - name: Verify both editions and the review gallery
+        env:
+          URL: ${{ steps.deploy.outputs.page_url }}
+        run: |
+          set -eu
+          for file in index.html show.js visual.css assets/prevention.js assets/equations.js assets/prevention.css assets/drop.webp assets/carotid.webp review/index.html review/phone-vessel.jpg review/score.jpg; do
+            curl -fsSL --retry 6 --retry-delay 3 --retry-all-errors "${URL}prevention/$file?rev=$GITHUB_SHA" -o /tmp/live
+            cmp "reviewed/$file" /tmp/live
+          done
+          curl -fsSL --retry 6 --retry-delay 3 --retry-all-errors "${URL}?rev=$GITHUB_SHA" -o /tmp/home
+          cmp index.html /tmp/home
+          echo "Verified ${URL}prevention/ and ${URL}prevention/review/"
+
