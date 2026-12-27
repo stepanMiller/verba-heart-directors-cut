@@ -193,3 +193,21 @@ html.story{scroll-snap-type:none;overflow-x:clip;overflow-y:visible;--edge:6vw;-
 .story #risk .choices{display:flex}.story #risk .choices button{padding-inline:.8em}.story #risk .answer,.story #tests .answer{min-height:3em}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
+html:not(.story) #wave .playline{max-width:36vw}
+html:not(.story) #wave .visual{left:46%}
+html:not(.story) #wave .answer,html:not(.story) #wave .fine{max-width:36vw}
+#plaque:not([data-mode="3"]) .plate:after{display:block;background:linear-gradient(var(--bg),transparent 12%,transparent 90%,var(--bg))}
+#coronary .plate:after{background:linear-gradient(90deg,var(--bg),transparent 18%,transparent 77%,var(--bg)),linear-gradient(0deg,var(--bg),transparent 8%,transparent 92%,var(--bg)),radial-gradient(ellipse 65% 69%,transparent 68%,var(--bg) 99%)}
+#tests[data-mode="4"] .plate{aspect-ratio:1.32;height:auto;width:min(52vw,83dvh)}
+#tests[data-mode="4"] .plate:after{background:linear-gradient(90deg,var(--bg),transparent 4%,transparent 95%,var(--bg))}
+.story #tests[data-mode="4"] .plate{width:94%;height:auto;max-width:640px}
+#risk .plate img[src*="pressure"]{object-fit:contain}
+#risk .plate{overflow:hidden}
+.story #risk .plate{aspect-ratio:1;min-width:0}
+#coronary .plate,#stroke .plate,#start .plate{flex:none}
+#risk .legend{background:var(--bg);border-radius:2em;padding:.5em 1.2em}
+@media(min-width:801px) and (max-width:1150px){html:not(.story) #wave .visual{left:48%}html:not(.story) #wave .pair{width:51vw}}
+@media(prefers-reduced-motion:no-preference){
+  section:not(.night) .copy,section.night .copy{transition:transform .75s cubic-bezier(.22,.6,.35,1)}
+  section:not(.live) .copy{transform:translateY(12px)}
+}

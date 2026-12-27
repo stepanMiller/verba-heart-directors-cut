@@ -39,7 +39,7 @@ function exposure(){
  $('#duration').textContent=t<30?'Недавно':t<72?'Годы':'Много лет';
  range.setAttribute('aria-valuetext',$('#duration').textContent);
  $('#risk').style.setProperty('--exposure',1+t*.0025);
- $('#combined').textContent=!n?'Включите один или несколько факторов.':(n===1?'Один фактор. ':n+' фактора вместе. ')+(t<30?'Врач уточнит, как давно он действует и как его контролировать.':t<72?'Важны и длительность воздействия, и сочетание факторов.':'Длительное воздействие может повышать риск. Это иллюстрация, без расчёта прогноза.');
+ $('#combined').textContent=!n?'Включите один или несколько факторов.':(n===1?'Один фактор. ':n+' фактора вместе. ')+(t<30?'Обсудите с врачом, как уменьшить воздействие.':t<72?'Важны и длительность воздействия, и сочетание факторов.':'Длительное воздействие может повышать риск. Это иллюстрация, без расчёта прогноза.');
 }
 function risk(){
  const i=[...factors].at(-1);
@@ -76,10 +76,10 @@ const tests=[
  ['diag1','Портативный регистратор ЭКГ','Что происходит между приёмами?','Холтер непрерывно записывает ЭКГ в обычной жизни, чаще всего в течение суток или дольше.'],
  ['diag2','Датчик УЗИ сердца','Как работает сердце?','УЗИ сердца помогает увидеть камеры и клапаны, оценить, как сокращается сердечная мышца.'],
  ['diag3','Манжета и регистратор давления','Как меняется давление?','Суточный монитор автоматически измеряет давление через определённые интервалы днём и ночью.'],
- ['lipids','Условный разрез артерии','Насколько жёсткие артерии?','Индекс CAVI помогает дополнительно оценить жёсткость артерий. Сам по себе он не показывает, есть ли бляшка.']
+ ['wave','Сравнение распространения волны в двух артериях с разной жёсткостью','Насколько жёсткие артерии?','Индекс CAVI помогает дополнительно оценить жёсткость артерий. Сам по себе он не показывает, есть ли бляшка.']
 ];
 choose('#tests','test',(i,s)=>{
- const [file,alt,q,a]=tests[i];$('h3',s).textContent=q;$('.answer',s).textContent=a;updateImage('#tests',file,alt);
+ s.classList.toggle('night',i===4);if(now===6)tone(); const [file,alt,q,a]=tests[i];$('h3',s).textContent=q;$('.answer',s).textContent=a;updateImage('#tests',file,alt);
 },2);
 const wave=$('#wave'),canvas=$('canvas'),scrub=$('#wave input'),run=$('#startWave');
 let anim=0,p=.48,prev=0,playing=!still,artist=null,dispose;
@@ -135,7 +135,7 @@ function sync(){
  label($('#next'),i===6?'Вернуться к обложке':'Следующая сцена');
  $('#next').style.transform=i===6?'rotate(-90deg)':'';
  $$('.dots button').forEach((b,k)=>{if(k===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
- if(!moving&&scrollY>1)history.replaceState(null,'','#'+sections[i].id);
+ if(!moving&&(scrollY>1||location.hash))history.replaceState(null,'','#'+sections[i].id);
 }
 let timer;
 function go(i){
