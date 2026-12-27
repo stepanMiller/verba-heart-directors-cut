@@ -1,0 +1,23 @@
+name: Capture original VERBA Heart
+on:
+  push:
+    branches: [exploration]
+    paths: ['tests/original.mjs']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: npm install --no-save playwright@1.56.1 && npx playwright install chromium --only-shell
+      - run: node tests/original.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: baseline
+          path: baseline/
