@@ -1,0 +1,30 @@
+name: Check interactive lecture
+on:
+  push:
+    branches: [exploration, main]
+    paths: ['index.html','show.js','visual.css','tests/qa.mjs','.github/workflows/qa.yml','assets/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chrome, webkit]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: npm install --no-save playwright@1.56.1
+      - if: matrix.engine == 'webkit'
+        run: npx playwright install --with-deps webkit
+      - run: node tests/qa.mjs ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots-${{ matrix.engine }}
+          path: runs
+          retention-days: 7
