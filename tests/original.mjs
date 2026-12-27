@@ -1,7 +1,7 @@
 import {chromium} from 'playwright';
 import fs from 'node:fs';
 fs.mkdirSync('baseline',{recursive:true});
-const browser=await chromium.launch({args:['--disable-dev-shm-usage']});
+const browser=await chromium.launch({channel:'chrome',args:['--disable-dev-shm-usage']});
 const page=await browser.newPage({viewport:{width:1440,height:900},deviceScaleFactor:1});
 for(const url of ['https://verba-heart.website.yandexcloud.net/','https://stepanmiller.github.io/verba-heart-lab/v2/']){
  try {
