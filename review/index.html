@@ -1,0 +1,44 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Семь сцен до и после | VERBA Heart</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<meta name="author" content="Степан Миллер, MILLER Studio"><link rel="icon" href="data:,">
+<style>
+@font-face{font-family:C;src:url(../assets/type0.woff)}@font-face{font-family:C;src:url(../assets/type1.woff);font-style:italic}@font-face{font-family:M;src:url(../assets/type2.woff)}
+*{box-sizing:border-box}body{margin:auto;padding:3vw 4.6vw 6vw;background:#faf6ef;color:#271f1e;font:clamp(15px,1.16vw,21px)/1.56 M,Arial,sans-serif}
+nav,figcaption,.top{display:flex;align-items:center;justify-content:space-between;gap:1em}nav{margin:10px auto 5vw;flex-wrap:wrap}
+a{color:#a31d2a;text-decoration:none;border-bottom:1px solid #a31d2a59;padding-bottom:.15em}a:hover{border-color:#a31d2a}
+b,figcaption,.label{font-size:.77em;letter-spacing:.16em;text-transform:uppercase}b{font-size:1em;letter-spacing:.23em}
+h1,h2{font:normal clamp(44px,6.3vw,110px)/.98 C,Georgia,serif;letter-spacing:-.042em;margin:.4em 0}
+h2{font-size:clamp(32px,3.8vw,70px)}em,.label{color:#a31d2a}
+p,li{max-width:70ch;color:#60534d;text-wrap:pretty}li{margin-bottom:.8em}
+section{border-top:1px solid #412c2733;margin-top:4vw;padding-top:2.3vw}.pair{display:grid;grid-template-columns:1fr 1fr;gap:1.6vw}figure{margin:0}figcaption{margin:.5em 0 .85em}img{width:100%;height:auto;display:block;box-shadow:0 8px 25px #49241314}figure a{border:0;padding:0;cursor:zoom-in}
+details{padding-top:1.2em;color:#a31d2a}summary{cursor:pointer}details img{margin-top:1em;max-width:1100px}.jump{white-space:nowrap;font-size:.9em}
+@media(max-width:760px){.pair{grid-template-columns:1fr;gap:19px}section{padding-top:22px;margin-top:40px}.top{display:block}.jump{display:inline-block;margin-bottom:14px}nav{font-size:14px}h1{margin-top:34px}body{padding-bottom:45px}}
+</style></head><body>
+<nav><b>VERBA · Heart</b><a href="../">Открыть прототип ↗</a></nav>
+<span class="label">MILLER Studio · Режиссёрская версия</span>
+<h1>Семь сцен <em>до и после</em></h1>
+<p>Слева исходная лекция Юлии Кондальской, справа экспериментальная редакция. На телефоне кадры идут один под другим. Каждый снимок можно открыть в полном размере.</p>
+<p>Исходник снят в Chrome с <a href="https://verba-heart.website.yandexcloud.net/">действующего сайта</a> 27 декабря 2026 года. Новые кадры сняты в Chromium из локальной сборки с приостановленной анимацией. Оба окна 1440 × 900. В сценах о тромбе и инсульте справа выбран следующий этап процесса.</p>
+<main></main>
+<section><span class="label">Для обсуждения с Юлией Кондальской</span><h2>Медицинская проверка</h2>
+<ul><li>Подтвердить положение сердца в проекции грудной клетки и ход коронарных ветвей на иллюстрации. Оценить акцент на кровоснабжении левого желудочка в диастолу.</li>
+<li>Проверить четыре объяснения факторов риска и подпись к шкале длительности. В модели нет расчёта вероятности события и диагноза.</li>
+<li>Проверить вид покрышки, место разрыва, соотношение тромбоцитов, нитей фибрина и эритроцитов в макрокадре. Это один возможный путь тромбоза.</li>
+<li>Согласовать условную амплитуду и момент прихода двух пульсовых волн. Это схема распространения давления, без измерения скорости крови.</li>
+<li>Проверить место закупорки мозговой артерии, условную зону ишемии и формулировку о вызове скорой помощи для аудитории в России.</li>
+<li>Сверить показания к пяти исследованиям, ограничения CAVI и место метода в профилактической консультации.</li></ul>
+<p><a href="https://github.com/stepanMiller/verba-heart-directors-cut#clinical">Источники и ограничения визуализаций ↗</a></p></section>
+<script>
+const scenes=[
+ [1,'start','От портрета к анатомии','Знакомая героиня остаётся в центре истории. Через ткань свитера проступает сердце, которое в следующей сцене занимает почти весь экран.'],
+ [3,'coronary','Собственное кровоснабжение сердца','Наружная поверхность сердца вместо прежнего разреза. На ней можно проследить путь крови, сменить фазу и приблизить коронарную ветвь.','zoom','Приближение артерии'],
+ [4,'risk','Четыре фактора риска','У каждого фактора свой крупный план. Можно сочетать факторы и менять длительность воздействия. Объяснение относится к последнему включённому фактору.'],
+ [8,'plaque','От бляшки к тромбу','Сохранены три исходных изображения артерии. Камера остаётся на месте, пока меняется стенка. Отдельная микросцена показывает, как нити фибрина удерживают клетки.','macro','Микросцена тромба'],
+ [9,'wave','Две волны, один старт','Обе волны движутся одновременно. Остановите их ползунком на середине пути и сравните, где находится фронт каждой волны.'],
+ [10,'stroke','За местом закупорки','Отдельная сцена о мозговой артерии. При переключении останавливается поток в одной ветви и появляется условная область недостаточного кровоснабжения.'],
+ [11,'tests','От вопроса к исследованию','Для ЭКГ, Холтера, ЭхоКГ и СМАД показаны разные инструменты. Выбор CAVI возвращает зрителя к объяснению жёсткости артерий.','cavi','Связь CAVI с пульсовой волной']
+];
+function img(src,alt){return '<a href="'+src+'.jpg"><img loading="lazy" width="1440" height="900" src="'+src+'.jpg" alt="'+alt+'"></a>'}
+const fmt=n=>String(n).padStart(2,'0')
+document.querySelector('main').innerHTML=scenes.map(([n,id,title,lead,extra,caption],i)=>'<section id="'+id+'"><div class="top"><h2><em>'+fmt(i+1)+'</em> '+title+'</h2><a class="jump" href="../#'+id+'">Открыть сцену ↗</a></div><p>'+lead+'</p><div class="pair"><figure><figcaption>Оригинал · '+fmt(n)+'</figcaption>'+img('old-'+n,title+', оригинал')+'</figure><figure><figcaption>Прототип · '+fmt(i+1)+'</figcaption>'+img('new-'+i,title+', прототип')+'</figure></div>'+(extra?'<details><summary>'+caption+'</summary>'+img('new-'+extra,caption)+'</details>':'')+'</section>').join('')
+</script></body></html>
