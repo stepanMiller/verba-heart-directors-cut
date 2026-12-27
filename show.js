@@ -2,12 +2,15 @@
 // Interaction and native story mode adapted from VERBA Metabolic Intelligence 1.1.
 const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
 const root=document.documentElement, sections=$$('main section'), panel=$('dialog');
+const anchor=sections.find(s=>'#'+s.id===location.hash);
 const pad=n=>String(n).padStart(2,'0'), icon=(el,name)=>$('use',el).setAttribute('href','#'+name);
-const useStory=()=>matchMedia('(max-width:800px), (pointer:coarse) and (max-width:1440px)').matches || (navigator.maxTouchPoints>1&& /Macintosh|iPad|iPhone|iPod|Android/.test(navigator.userAgent));
+// Keep a touch device in story mode across orientation and trackpad changes.
+const touchStory=matchMedia('(pointer:coarse)').matches || (navigator.maxTouchPoints>0 && /Macintosh|iPad|iPhone|iPod|Android/.test(navigator.userAgent));
+const useStory=()=>touchStory || matchMedia('(max-width:800px)').matches;
 let still=matchMedia('(prefers-reduced-motion:reduce)').matches, now=-1, frame, moving=false;
 const asset=k=>'assets/'+k+'.webp';
 function updateImage(id,file,alt){
- const img=$(id+' img');img.loading='eager';img.alt=alt;
+ const img=$(id+' img');img.alt=alt;if(img.closest('.live'))img.loading='eager';
  if(img.getAttribute('src')!==asset(file))img.src=asset(file);
 }
 function label(b,s){b.setAttribute('aria-label',s);b.title=s}
@@ -64,23 +67,13 @@ choose('#plaque','stage',(i,s)=>{
  const more=$('[data-stage="3"]');
  $('span',more).textContent=i===3?'К общему виду артерии':'Рассмотреть тромб вблизи';
  icon(more,i===3?'close':'plus');more.onclick=()=>{if(s.dataset.mode==='3')$('[data-stage="2"]').click();else more.openDetail()};
- if(now===3)tone();
+ if(sections[now]===s)tone();
 },0);
 // The fourth stage is an insert, with its own return to the matched wide shot.
 
 choose('#stroke','brain',(i,s)=>{
  $('.answer',s).textContent=['По артерии кровь поступает к участку мозга и приносит кислород.','Сгусток перекрыл ветвь мозговой артерии. Дальше по этому сосуду кровь уже не проходит.','В зоне за закупоркой тканям не хватает кислорода. Если кровоток не восстановится вовремя, клетки мозга могут погибнуть.'][i];
 },0);
-const tests=[
- ['diag0','Электроды и бумажная лента','Какой ритм сейчас?','ЭКГ показывает электрическую активность сердца в момент записи.'],
- ['diag1','Портативный регистратор ЭКГ','Что происходит между приёмами?','Холтер непрерывно записывает ЭКГ в обычной жизни, чаще всего в течение суток или дольше.'],
- ['diag2','Датчик УЗИ сердца','Как работает сердце?','УЗИ сердца помогает увидеть камеры и клапаны, оценить, как сокращается сердечная мышца.'],
- ['diag3','Манжета и регистратор давления','Как меняется давление?','Суточный монитор автоматически измеряет давление через определённые интервалы днём и ночью.'],
- ['wave','Сравнение распространения волны в двух артериях с разной жёсткостью','Насколько жёсткие артерии?','Индекс CAVI помогает дополнительно оценить жёсткость артерий. Сам по себе он не показывает, есть ли бляшка.']
-];
-choose('#tests','test',(i,s)=>{
- s.classList.toggle('night',i===4);if(now===6)tone(); const [file,alt,q,a]=tests[i];$('h3',s).textContent=q;$('.answer',s).textContent=a;updateImage('#tests',file,alt);
-},2);
 const wave=$('#wave'),canvas=$('canvas'),scrub=$('#wave input'),run=$('#startWave');
 let anim=0,p=.48,prev=0,playing=!still,artist=null,dispose;
 function draw(){
@@ -119,6 +112,7 @@ const observer=new IntersectionObserver(entries=>{
  }
 },{rootMargin:'8% 0px'});
 sections.forEach(s=>observer.observe(s));
+$('.total').textContent=' / '+pad(sections.length);
 const nav=sections.map((s,i)=>'<button data-go="'+i+'" aria-label="'+s.dataset.name+'"></button>').join('');
 $('.dots').innerHTML=nav;
 function tone(){
@@ -132,17 +126,19 @@ function sync(){
  doc.style.setProperty('--read',Math.min(1,Math.max(0,scrollY/Math.max(1,doc.scrollHeight-innerHeight))));
  if(now===i)return;
  now=i;tone();$('#current').textContent=pad(i+1);$('#prev').disabled=i===0;
- label($('#next'),i===6?'Вернуться к обложке':'Следующая сцена');
- $('#next').textContent=i===6?'К началу':'Далее';
+ label($('#next'),i===sections.length-1?'Вернуться к обложке':'Следующая сцена');
+ $('#next').textContent=i===sections.length-1?'К началу':'Далее';
  $$('.dots button').forEach((b,k)=>{if(k===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
- if(!moving&&(scrollY>1||location.hash))history.replaceState(null,'','#'+sections[i].id);
+ if(!moving&&(!anchor||initialResolved)&&(scrollY>1||location.hash))history.replaceState(null,'','#'+sections[i].id);
 }
-let timer;
+let timer,initialResolved=!anchor;
 function go(i){
  const s=sections[i];if(!s)return;
  if(panel.open)panel.close();
+ if(document.activeElement?.closest('main'))document.activeElement.blur();
  moving=true;history.replaceState(null,'','#'+s.id);
  s.scrollIntoView({behavior:still?'instant':'smooth',block:'start'});
+ if(still)sync();
  clearTimeout(timer);timer=setTimeout(()=>{moving=false;sync()},900);
 }
 function layout(){
@@ -154,27 +150,27 @@ layout();
 window.addEventListener('resize',layout);
 window.addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(sync)},{passive:true});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)});
-$('#prev').onclick=()=>go(now-1);$('#next').onclick=()=>go((now+1)%7);
+$('#prev').onclick=()=>go(now-1);$('#next').onclick=()=>go((now+1)%sections.length);
 let full=$('#screen');
 if(!document.fullscreenEnabled)full.style.display='none';
 full.onclick=async()=>{if(document.fullscreenElement)await document.exitFullscreen();else await root.requestFullscreen()};
 document.addEventListener('fullscreenchange',()=>label(full,document.fullscreenElement?'Выйти из полноэкранного режима':'На весь экран'));
 document.addEventListener('keydown',e=>{
- if(panel.open||e.defaultPrevented||e.target.type==='range'||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(panel.open||e.defaultPrevented||e.target.closest('input,select,textarea,[contenteditable]')||e.metaKey||e.ctrlKey||e.altKey)return;
  if(e.key==='f'&&document.fullscreenEnabled){full.click();return}
  if(e.key==='m'){$('#index').click();return}
  if(useStory()&&['ArrowUp','ArrowDown','PageDown','PageUp',' '].includes(e.key))return;
  if(e.key===' '&&e.target.closest('button,a'))return;
- const n={ArrowLeft:now-1,ArrowUp:now-1,PageUp:now-1,ArrowRight:now+1,ArrowDown:now+1,PageDown:now+1,' ':now+1,Home:0,End:6}[e.key];
+ const n={ArrowLeft:now-1,ArrowUp:now-1,PageUp:now-1,ArrowRight:now+1,ArrowDown:now+1,PageDown:now+1,' ':now+1,Home:0,End:sections.length-1}[e.key];
  if(n!==undefined){e.preventDefault();go(n)}
 });
 function show(title,html){
- $('#panelTitle').textContent=title;$('#details').innerHTML=html;panel.showModal();
+ $('#panelTitle').textContent=title;$('#details').innerHTML=html;panel.showModal();panel.scrollTop=0;
 }
 panel.onclick=e=>{if(e.target===panel&&!(e.offsetX>=0&&e.offsetX<=panel.offsetWidth&&e.offsetY>=0&&e.offsetY<=panel.offsetHeight))panel.close()};
 $('#exit').onclick=()=>panel.close();
 panel.onclose=()=>play(playing);
-$('#index').onclick=()=>show('Сцены',sections.map((s,i)=>'<button data-go="'+i+'" '+(i===now?'aria-current="step"':'')+'><span>'+pad(i+1)+'</span>'+s.dataset.name+'</button>').join('')+'<p class="fine">Юлия Кондальская · VERBA<br>Учебные иллюстрации. Версия для обсуждения с врачом. Не заменяет консультацию.</p><p class="fine"><a href="review/">Сравнить с исходной лекцией</a></p>');
+$('#index').onclick=()=>show('Сцены',sections.map((s,i)=>'<button data-go="'+i+'" '+(i===now?'aria-current="step"':'')+'><span>'+pad(i+1)+'</span>'+s.dataset.name+'</button>').join('')+'<p class="fine">Юлия Кондальская · VERBA<br>Учебные иллюстрации. Версия для обсуждения с врачом. Не заменяет консультацию.</p><p class="fine"><a href="review/">Скриншоты и сравнение</a></p>');
 $('#end').onclick=()=>show('На приёме', '<p>Какие факторы риска важны именно для меня?</p><p>На какой вопрос ответит это исследование?</p><p>Как его результат изменит наши дальнейшие действия?</p><p class="fine">Юлия Кондальская · VERBA<br>Экспериментальная редакция для обсуждения. Материал не заменяет медицинскую консультацию.</p><button class="cta" data-go="0">К началу лекции</button>');
-const anchor=sections.find(s=>'#'+s.id===location.hash);
-if(anchor)requestAnimationFrame(()=>{anchor.scrollIntoView({behavior:'instant'});sync()});
+
+if(anchor)requestAnimationFrame(()=>{anchor.scrollIntoView({behavior:'instant',block:'start'});initialResolved=true;sync()});

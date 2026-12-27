@@ -3,14 +3,15 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Сердце до симптомов | VERBA Heart</title>
 <meta name="theme-color" content="#faf6ef"><meta name="author" content="Юлия Кондальская, VERBA. Художественная версия Степана Миллера, MILLER Studio">
-<meta name="description" content="Семь интерактивных сцен о сердце, сосудах и профилактике. Лекция Юлии Кондальской. Экспериментальная редакция для обсуждения.">
+<meta name="description" content="Десять интерактивных сцен о сердце, сосудах и профилактической диагностике. Лекция Юлии Кондальской. Экспериментальная редакция для обсуждения.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='24' fill='%23a31d2a'/%3E%3Cpath d='M12 12L24 38L36 12' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/type0.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/type1.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/cover.webp" as="image">
-<link rel="stylesheet" href="visual.css?v=3">
-<script defer src="assets/wave.js"></script><script defer src="show.js?v=3"></script>
+<link rel="stylesheet" href="visual.css?v=4">
+<script defer src="assets/wave.js"></script><link rel="stylesheet" href="assets/prevention.css?v=1">
+<script defer src="assets/equations.js"></script><script defer src="show.js?v=4"></script><script defer src="assets/prevention.js?v=1"></script>
 </head><body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 
@@ -49,6 +50,99 @@
 <p class="answer" aria-live="polite"></p>
 <label class="scale"><span>Длительность воздействия</span><output id="duration">Годы</output><input type="range" min="0" max="100" value="52" aria-label="Длительность воздействия"></label><p class="fine" id="combined"></p></div>
 </section>
+<section id="estimate" aria-labelledby="risk-title" data-name="Расчёт общего риска">
+  <div class="calculator">
+    <div class="calc-title">
+      <p class="kicker">Оценка риска · Учебный пример</p>
+      <h2 id="risk-title">Каков <em>общий риск?</em></h2>
+      <div class="models switch" role="group" aria-label="Модель риска">
+        <button type="button" data-kind="esc" aria-pressed="true"><strong id="esc-tab">SCORE2</strong> <span>Европа</span></button>
+        <button type="button" data-kind="prevent" aria-pressed="false"><strong>PREVENT</strong> <span>США</span></button>
+      </div>
+    </div>
+      <div class="readout" id="readout">
+        <div class="orbit"><div class="mist"></div>
+          <svg viewBox="0 0 400 400" role="presentation" aria-hidden="true">
+            <circle class="orbit-edge" cx="200" cy="200" r="191"/>
+            <circle class="orbit-dots" cx="200" cy="200" r="170" pathLength="100"/>
+            <circle class="orbit-inside" cx="200" cy="200" r="141"/>
+            <circle id="arc" cx="200" cy="200" r="191" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 200 200)"/>
+            <g id="point"><circle r="9" cx="200" cy="9"/><circle r="4" cx="200" cy="9"/></g>
+          </svg>
+          <div class="estimate" aria-live="polite" aria-atomic="true">
+            <span class="micro" id="model"></span>
+            <div class="amount" id="value"></div>
+            <span id="horizon"></span>
+          </div>
+        </div>
+        <p id="question"></p><p id="hundred"></p>
+        <div class="read-options">
+          <div id="where">
+            <div class="select-line">
+              <label class="micro" for="region">Регион ESC</label>
+              <span class="dropdown"><select id="region" aria-label="Регион риска ESC">
+                <option value="0">Низкий</option><option value="1">Умеренный</option>
+                <option value="2">Высокий</option><option value="3" selected>Очень высокий · Россия</option>
+              </select></span>
+            </div>
+            <button type="button" id="compare"></button>
+          </div>
+          <div id="what" hidden>
+            <div class="periods switch" role="group" aria-label="Период прогноза">
+              <button type="button" data-years="10" aria-pressed="true">10 лет</button>
+              <button type="button" data-years="30" aria-pressed="false">30 лет</button>
+            </div>
+            <div class="select-line">
+              <label class="micro" for="endpoint">Исход</label>
+              <span class="dropdown"><select id="endpoint">
+                <option value="0">Общий риск ССЗ</option>
+                <option value="1">Атеросклеротические ССЗ</option>
+                <option value="2">Сердечная недостаточность</option>
+              </select></span>
+            </div>
+            <p id="time-note"></p>
+          </div>
+          <p id="alert" role="alert" hidden></p>
+        </div>
+      </div>
+      <div class="inputs" role="group" aria-label="Параметры учебного примера">
+        <div class="calcpin" aria-hidden="true"></div><div class="row basics">
+          <label class="age">Возраст <input id="age" class="num" autocomplete="off" inputmode="numeric" maxlength="3" value="50" aria-label="Возраст, полных лет"></label>
+          <div class="duo switch" role="group" aria-label="Пол">
+            <button type="button" data-sex="m" aria-pressed="true" aria-label="Мужчина">М</button>
+            <button type="button" data-sex="f" aria-pressed="false" aria-label="Женщина">Ж</button>
+          </div>
+          <label class="check"><input type="checkbox" id="smoke" checked><i></i>Курит</label>
+        </div>
+        <div class="row pressure">
+          <label for="sbp">Верхнее давление</label>
+          <input type="range" id="slider" min="90" max="200" value="140" aria-label="Систолическое давление, мм рт. ст.">
+          <div><input id="sbp" class="num" inputmode="numeric" autocomplete="off" maxlength="3" value="140" aria-label="Систолическое АД"><small>мм рт. ст.</small></div>
+        </div>
+        <div class="row lipids">
+          <label>Общий холестерин <input class="num" id="tc" inputmode="decimal" autocomplete="off" maxlength="10" value="5,5"></label>
+          <label>ХС ЛПВП <input class="num" id="hdl" inputmode="decimal" autocomplete="off" maxlength="10" value="1,3"></label>
+          <span class="dropdown"><select id="units" aria-label="Единицы измерения холестерина"><option value="mmol">ммоль/л</option><option value="mg">мг/дл</option></select></span>
+        </div>
+        <div id="more" hidden>
+          <div class="row kidney">
+            <label>рСКФ <input class="num" id="egfr" inputmode="decimal" autocomplete="off" maxlength="6" value="90"><small>мл/мин/1,73 м²</small></label>
+            <label>ИМТ <input class="num" id="bmi" inputmode="decimal" autocomplete="off" maxlength="5" value="25"><small>кг/м²</small></label>
+          </div>
+          <div class="row therapy">
+            <label class="check"><input type="checkbox" id="diabetes"><i></i>Диабет</label>
+            <label class="check"><input type="checkbox" id="treated"><i></i>Лечение АГ</label>
+            <label class="check"><input type="checkbox" id="statin"><i></i>Статин</label>
+          </div>
+        </div>
+      <p id="hint"></p>
+      <p id="warning" role="status" hidden></p>
+      <div class="calc-actions">
+        <button class="plain" id="howRisk">Как читать результат</button><button type="button" id="riskReset" aria-label="Вернуть исходный пример">Сбросить</button>
+      </div>
+    </div>
+  </div>
+</section>
 <section id="plaque" data-name="Бляшка и тромб" aria-labelledby="t3">
 <div class="copy"><p class="kicker">Внутри артерии</p>
 <h2 id="t3">Как образуется<br><em>тромб?</em></h2><p class="lead">Бляшка может расти годами. Посмотрите, как на её поверхности иногда возникает тромб.</p></div>
@@ -75,15 +169,30 @@
 <div class="controls"><div class="switch" role="group" aria-label="Состояние мозговой артерии"><button data-brain="0">Кровоток</button><button data-brain="1">Закупорка</button><button data-brain="2">Ишемия</button></div>
 <p class="answer" aria-live="polite"></p><p class="alert">Внезапно перекосило лицо, ослабла рука или нарушилась речь? <strong>Сразу звоните 103 или 112 в России.</strong></p></div>
 </section>
-<section id="tests" data-name="Выбор исследования" aria-labelledby="t6">
-<div class="copy"><p class="kicker">Диагностика</p><h2 id="t6">Что мы хотим<br><em>узнать?</em></h2><p class="lead">Врач выбирает исследование под конкретный вопрос. Набор обследований у каждого свой.</p></div>
-<div class="visual"><div class="plate"><img loading="lazy" src="assets/diag2.webp" alt="Датчик УЗИ сердца"></div></div>
-<div class="controls"><div class="choices" role="group" aria-label="Метод исследования"><button data-test="0">ЭКГ</button><button data-test="1">Холтер</button><button data-test="2">ЭхоКГ</button><button data-test="3">СМАД</button><button data-test="4">VaSera / CAVI</button></div>
-<div aria-live="polite" class="result"><h3></h3><p class="answer"></p></div>
-<button class="plain" id="end">Обсудить с врачом </button></div>
+<section id="labs" class="medicine" data-name="Кровь и обмен веществ" aria-labelledby="title-labs">
+<div class="copy"><p class="kicker">Кровь и обмен веществ</p><h2 id="title-labs">Что покажет<br><em>анализ крови?</em></h2><p class="lead">Бляшка может расти без симптомов. По анализам врач ищет факторы, которые этому способствуют.</p></div>
+<div class="visual"><div class="plate"><img loading="lazy" src="assets/drop.webp" alt="Капля крови на кончике лабораторной пипетки"></div></div>
+<div class="controls"><div class="choices" role="group" aria-label="Кровь и обмен веществ"><button data-lab="0" aria-pressed="true">Липидный профиль</button><button data-lab="1" aria-pressed="false">Глюкоза и HbA1c</button><button data-lab="2" aria-pressed="false">ApoB, Лп(а) и вч-СРБ</button><button data-lab="3" aria-pressed="false">Наследственность</button><button data-lab="4" aria-pressed="false">Инсулин и HOMA-IR</button><button data-lab="5" aria-pressed="false">Гомоцистеин и омега-3</button></div>
+<div class="result" aria-live="polite" aria-atomic="true"><p class="level"></p><h3></h3><p class="answer"></p></div>
+<div class="readmore"><button class="detail plain">Как читать анализ</button></div></div>
+</section>
+<section id="structure" class="medicine" data-name="Строение артерий" aria-labelledby="title-structure">
+<div class="copy"><p class="kicker">Строение артерий</p><h2 id="title-structure">Где искать<br><em>изменения?</em></h2><p class="lead">Анализы помогают оценить риск. Чтобы увидеть бляшку, нужно рассмотреть стенку конкретной артерии.</p></div>
+<div class="visual"><div class="plate"><img loading="lazy" src="assets/carotid.webp" alt="Ультразвуковое исследование сонной артерии"></div><button class="inspect plain" aria-pressed="false"><svg><use href="#plus"/></svg><span>Рассмотреть стенку артерии</span></button></div>
+<div class="controls"><div class="choices" role="group" aria-label="Строение артерий"><button data-vessel="0" aria-pressed="true">УЗИ сонных артерий</button><button data-vessel="1" aria-pressed="false">УЗИ артерий ног</button><button data-vessel="2" aria-pressed="false">Кальциевый индекс</button><button data-vessel="3" aria-pressed="false">КТ-ангиография</button></div>
+<div class="result" aria-live="polite" aria-atomic="true"><p class="level"></p><h3></h3><p class="answer"></p></div>
+<div class="readmore"><button class="detail plain">Возможности и ограничения</button></div></div>
+</section>
+<section id="tests" class="medicine" data-name="Работа сердца и артерий" aria-labelledby="title-tests">
+<div class="copy"><p class="kicker">Работа сердца и артерий</p><h2 id="title-tests">Что мы хотим<br><em>узнать?</em></h2><p class="lead">Врач выбирает исследование под конкретный вопрос. Набор обследований у каждого свой.</p></div>
+<div class="visual"><div class="plate"><img loading="lazy" src="assets/diag2.webp" alt="Датчик УЗИ сердца"></div><div class="wall switch" role="group" aria-label="Сравнить стенки артерий" hidden><button data-stiff="0">Эластичная</button><button data-stiff="1">Более жёсткая</button></div>
+  <div class="beats" hidden><p>Интервалы между ударами, мс</p><div class="intervals"></div><p>Учебный пример</p></div></div>
+<div class="controls"><div class="choices" role="group" aria-label="Работа сердца и артерий"><button data-test="0" aria-pressed="false">ЭКГ</button><button data-test="1" aria-pressed="false">Холтер</button><button data-test="2" aria-pressed="true">ЭхоКГ</button><button data-test="3" aria-pressed="false">СМАД</button><button data-test="4" aria-pressed="false">VaSera / CAVI</button><button data-test="5" aria-pressed="false">Стресс-тест</button><button data-test="6" aria-pressed="false">HRV</button></div>
+<div class="result" aria-live="polite" aria-atomic="true"><p class="level"></p><h3></h3><p class="answer"></p><div class="response" aria-live="polite"></div></div>
+<div class="readmore"><button class="detail plain">Что покажет метод</button><button class="plain" id="end">Обсудить с врачом</button></div></div>
 </section>
 </main>
 <footer><div class="edition">Версия для обсуждения</div><div class="dots" aria-label="Навигация по сценам"></div>
-<div class="nav"><button id="prev" class="step-nav" aria-label="Предыдущая сцена">Назад</button><span id="current">01</span><span class="total"> / 07</span><button id="next" class="step-nav" aria-label="Следующая сцена">Далее</button></div></footer>
+<div class="nav"><button id="prev" class="step-nav" aria-label="Предыдущая сцена">Назад</button><span id="current">01</span><span class="total"> / 10</span><button id="next" class="step-nav" aria-label="Следующая сцена">Далее</button></div></footer>
 <dialog aria-labelledby="panelTitle"><button aria-label="Закрыть" class="round" id="exit"><svg><use href="#close"/></svg></button><h2 id="panelTitle"></h2><div id="details"></div></dialog>
 </body></html>

@@ -1,0 +1,269 @@
+/* Keep the original projection geometry. All selectors are scoped to this review. */
+[hidden]{display:none!important}
+#estimate{padding-inline:6.6vw 5vw}
+.calculator{display:grid;grid-template-columns:48% 48%;column-gap:4%;grid-template-rows:auto auto;align-content:center;align-items:center;font-size:var(--small)}
+.calc-title{align-self:end}
+.calc-title h2{font-size:calc(4.6 * var(--u))}
+.calc-title .kicker{margin-bottom:1.35em}
+.models{margin:1.45em 0 1em}
+.models button{gap:.55em}
+.models span{opacity:.87;font-weight:400}
+.inputs{align-self:start}
+.inputs .row{min-height:clamp(56px,7.4dvh,104px);display:flex;align-items:center;gap:1em;justify-content:space-between;border-top:1px solid var(--line)}
+#estimate label,.pressure>div{display:flex;gap:.6em;align-items:center}
+#estimate small{font-size:.82em;color:var(--muted);white-space:nowrap}
+#estimate input:not([type=checkbox]):not([type=range]){font-size:clamp(16px,1.25*var(--u),26px);width:3.3em;height:2.1em;background:#fff9;border:1px solid var(--line);border-radius:.55em;color:var(--red);text-align:center;cursor:text;font-weight:700;font-variant-numeric:tabular-nums;padding-inline:.18em;min-width:0}
+#estimate input[aria-invalid=true]{outline:2px solid var(--red)}
+#estimate .lipids input.num{width:5.3em!important}
+#estimate input[type=checkbox]{width:1.3em;height:1.3em;accent-color:var(--accent);margin:0}
+.check{cursor:pointer;min-height:44px}
+.check i{display:none}
+#estimate .duo{gap:.3em;flex-wrap:nowrap}
+#estimate .duo button{min-width:44px;min-height:40px;padding:.3em .65em;border-radius:1.6em}
+.pressure>label,.pressure>div{flex:none}
+#estimate .lipids{gap:.65em;align-items:center}
+#estimate .lipids label{flex:1;justify-content:space-between}
+#estimate .lipids label:first-child{flex:1.5}
+#estimate select{font:700 1em/1.4 var(--sans);color:var(--red);background:none;border:none;border-radius:0;border-bottom:1px solid var(--line);padding:.25em .18em;max-width:100%;min-height:42px;cursor:pointer;appearance:none;-webkit-appearance:none;text-align:center;text-align-last:center}
+#estimate .dropdown{max-width:100%}
+#what .dropdown{min-width:0}
+#estimate .kidney{gap:1em}
+#hint,#warning,#time-note,#alert{color:var(--muted);line-height:1.48;text-wrap:pretty;font-size:clamp(13px,1.01*var(--u),22px)}
+#hint{padding-top:.95em;border-top:1px solid var(--line)}
+#warning,#alert{color:var(--red);margin:.35em 0;font-weight:700}
+.calc-actions,.readmore{display:flex;gap:.5em 1.55em;flex-wrap:wrap;align-items:center}
+.calc-actions{justify-content:space-between;margin-top:.3em}
+.calc-actions button,.readmore button{margin:0}
+#riskReset{color:var(--muted)}
+.readout{grid-row:1/3;grid-column:2;text-align:center;display:flex;flex-direction:column;align-items:center;position:relative}
+.orbit{position:relative;display:grid;place-items:center;width:min(29vw,41dvh);aspect-ratio:1}
+.orbit svg,.mist{position:absolute;width:100%;height:100%;inset:0}
+.mist{inset:-16%;width:132%;height:132%;background:radial-gradient(circle,#faf6ef 12%,#faf6efaa 33%,#faf6ef55 49%),url(plasma.webp) 73% 46%/cover;mask-image:radial-gradient(ellipse closest-side,#000 35%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse closest-side,#000 35%,transparent 100%);opacity:.83}
+.orbit svg{stroke:var(--accent);stroke-width:1.3;overflow:visible;stroke-linecap:round}
+.orbit-edge{stroke:#bca49b}
+.orbit-dots{stroke-dasharray:.015 .985;stroke-width:2.9;opacity:.58}
+.orbit-inside{opacity:.19}
+#arc{stroke-width:5.5;transition:stroke-dasharray .52s}
+#point{transform-origin:200px 200px;transition:transform .52s}
+#point circle{fill:var(--accent);stroke:var(--bg);stroke-width:2}
+#point circle+circle{fill:var(--paper);stroke:none}
+.invalid :is(#arc,#point){display:none}
+.estimate{position:relative;font-weight:700;color:var(--muted)}
+.micro,.level{font-size:var(--tag);font-weight:700;letter-spacing:.115em;text-transform:uppercase;color:var(--accent)}
+.amount{font:400 min(7.8vw,11dvh)/1.12 var(--display);letter-spacing:-.065em;color:var(--accent);font-variant-numeric:lining-nums;padding-bottom:.08em}
+.amount span{font-size:.55em;margin-left:.08em}
+.amount .oops{display:block;font-size:.35em;letter-spacing:-.02em;margin:.35em 0}
+#question{position:relative;font:400 clamp(23px,2.03*var(--u),46px)/1.08 var(--display);letter-spacing:-.026em;max-width:30ch;text-wrap:balance;margin:.65em auto .58em}
+.read-options{width:100%}
+.select-line,.periods{display:flex;align-items:center;justify-content:center;gap:.75em}
+.select-line .micro{color:var(--muted);flex:none}
+#compare{font-weight:400;gap:.45em;color:var(--muted)}
+#compare strong{color:var(--accent);border-bottom:1px solid var(--line)}
+#time-note{max-width:48ch;margin:.3em auto 0}
+#estimate .periods button{min-height:40px}
+#estimate .periods{margin-bottom:.2em}
+#estimate.is-aha .orbit{width:min(24vw,35dvh)}
+#estimate.is-aha .amount{font-size:min(6.2vw,9dvh)}
+/* Research scenes. The same plate can move from examination to tissue detail. */
+.medicine .controls{margin-top:calc(1.55*var(--u))}
+.medicine h2{font-size:calc(5.1*var(--u))}
+.medicine .lead{font-size:.93em;margin-top:1.1em;max-width:44ch}
+.medicine .kicker{margin-bottom:calc(1.4*var(--u))}
+.medicine .choices{gap:.36em}
+.medicine .choices button{padding:0 .96em}
+.medicine .result{margin-top:calc(1.65*var(--u))}
+.medicine h3{font-size:clamp(25px,2.25*var(--u),46px);line-height:1.05}
+.medicine .level{margin-bottom:.65em}
+.medicine .answer,#tests .answer{margin:.55em 0 0;min-height:0;max-width:50ch;font-size:clamp(15px,1.17*var(--u),25px);color:var(--muted)}
+.readmore{margin-top:.65em}
+.readmore button:hover,#howRisk:hover,#compare:hover,#riskReset:hover{text-decoration:underline;text-underline-offset:.28em}
+#end{padding-left:1.4em;position:relative}
+#end:before{content:"";position:absolute;height:1.2em;width:1px;left:0;background:var(--line)}
+.medicine .plate{width:min(56vw,80dvh);overflow:clip}
+.medicine .plate:after,#tests[data-mode="5"] .plate:after{background:radial-gradient(ellipse closest-side,transparent 55%,var(--bg) 101%)}
+#labs[data-mode="0"] .plate:after,#structure[data-mode="0"]:not(.examining) .plate:after,#structure[data-mode="1"]:not(.examining) .plate:after,#tests[data-mode="5"] .plate:after{background:linear-gradient(90deg,var(--bg),transparent 19%,transparent 81%,var(--bg)),linear-gradient(var(--bg),transparent 14%,transparent 80%,var(--bg)),radial-gradient(ellipse 62% 65%,transparent 43%,var(--bg) 99%)}
+#structure .plate{margin-top:-4dvh}
+#structure.examining .plate,#structure[data-mode="3"] .plate{width:min(66vw,112dvh);margin-left:-3vw;aspect-ratio:1.48}
+#structure.examining .plate img,#structure[data-mode="3"] .plate img{object-position:78% center}
+#structure.examining .plate:after,#structure[data-mode="3"] .plate:after{background:linear-gradient(90deg,var(--bg),transparent 29%,transparent 81%,var(--bg)),linear-gradient(var(--bg),transparent 23%,transparent 75%,var(--bg)),radial-gradient(ellipse 64% 62%,transparent 44%,var(--bg) 97%)}
+#structure[data-mode="2"] .plate:before{content:"";position:absolute;z-index:1;top:0;bottom:0;left:10%;right:10%;background:linear-gradient(180deg,transparent 44%,#ffd5a525 49%,#ffc6a364 49.9%,transparent 50.25%);background-size:100% 180%;mask-image:linear-gradient(90deg,transparent,black 30%,black 70%,transparent);animation:scan 5.4s ease-in-out infinite alternate}
+@keyframes scan{to{background-position:0 100%}}
+#labs[data-mode="4"] img{object-position:31% center}
+#labs[data-mode="0"] img{animation:breathe 9s ease-in-out infinite alternate}
+@keyframes breathe{to{transform:scale(1.055)}}
+#tests[data-mode="4"] .plate{margin-top:-5dvh;overflow:visible}
+#tests[data-mode="4"] .plate:before{pointer-events:none;content:"";position:absolute;z-index:1;inset:0;transition:background .5s;background:linear-gradient(0deg,var(--bg) 0%,#190d10a8 40%,transparent 52%)}
+#tests[data-stiff="1"][data-mode="4"] .plate:before{background:linear-gradient(180deg,var(--bg),#190d10a8 40%,transparent 52%)}
+.inspect,.wall,.beats{position:absolute;z-index:2;bottom:12%;pointer-events:auto}
+.inspect{background:var(--bg);padding-inline:1em;border-radius:4em}
+.wall{padding:.3em;background:var(--bg);border-radius:3em}
+.response{font-size:var(--small);color:var(--accent);max-width:48ch}
+.response:not(:empty){margin-top:.55em}
+#tests[data-mode="6"] .plate{opacity:.4}
+.beats{bottom:auto;top:50%;left:50%;transform:translate(-50%,-50%);width:72%;padding:1.1em 1.4em;background:#faf6efeb;box-shadow:0 0 44px 42px #faf6efeb;text-align:center;font-size:var(--small);pointer-events:none}
+.intervals{margin:1em 0;display:flex;color:var(--accent);align-items:center;border-right:2px solid}
+.intervals span{padding:.4em 0;border-left:2px solid;font-weight:700;font-variant-numeric:tabular-nums}
+.reading{font-size:clamp(16px,1.16vw,21px);line-height:1.52}
+.reading .level{font-size:.76em}
+.reading p.recap{font-size:1.08em;color:var(--accent)}
+.reading dt,.reading h4{font-size:1.02em;font-weight:700;margin-top:1.3em}
+.reading dd,.reading h4+p{color:var(--muted);margin-top:.24em!important}
+.reading details{margin-top:1.25em;border-top:1px solid var(--line)}
+.reading details+details{margin-top:0}
+.reading summary{padding:.9em 0;cursor:pointer;color:var(--accent);font-weight:700}
+.reading details[open]{padding-bottom:1.1em}
+.reading a{display:block;font-size:.92em;margin-top:.7em}
+.reading summary::marker{content:""}
+@media(max-width:1150px),(max-height:780px){
+ html:not(.story) #estimate{padding-inline:5.1vw}
+ html:not(.story) .medicine h2{font-size:calc(4.75*var(--u))}
+ html:not(.story) .medicine .choices{gap:5px}
+ html:not(.story) .medicine .choices button{padding-inline:.81em;min-height:40px;font-size:13px}
+ html:not(.story) .medicine .kicker{margin-bottom:12px}
+ html:not(.story) .medicine .lead{margin-top:12px}
+ html:not(.story) .medicine .controls,html:not(.story) .medicine .result{margin-top:15px}
+ html:not(.story) .medicine .readmore{margin-top:4px}
+ html:not(.story) .medicine h3{font-size:25px}
+ html:not(.story) .calculator{grid-template-columns:51% 46%;column-gap:3%}
+ html:not(.story) .models{margin:.85em 0}
+ html:not(.story) .inputs .row{min-height:51px}
+ html:not(.story) #estimate .lipids{gap:8px}
+ html:not(.story) #estimate .lipids input.num{width:4.9em!important}
+ html:not(.story) #estimate .kidney{gap:.3em}
+ html:not(.story) #estimate .kicker{margin-bottom:1.1em}
+}
+@media(max-height:680px) and (min-width:801px){
+ html:not(.story){--head:52px;--foot:52px}
+ html:not(.story) .medicine .lead{font-size:15px}
+ html:not(.story) .medicine h2{font-size:clamp(34px,6.5dvh,54px)}
+ html:not(.story) .medicine .choices button{min-height:36px}
+ html:not(.story) .medicine .result,html:not(.story) .medicine .controls{margin-top:10px}
+ html:not(.story) .medicine .answer,html:not(.story) #tests .answer{font-size:14px}
+ html:not(.story) .inputs .row{min-height:44px}
+}
+.story .medicine h2,.story .calc-title h2{font-size:var(--title)}
+.story .medicine .lead{font-size:1em}
+.story .medicine .kicker,.story #estimate .kicker{margin-bottom:18px}
+.story .medicine .plate{width:auto;height:100%;flex:none}
+.story .medicine .visual{position:relative}
+.story .medicine .choices{gap:6px}
+.story .medicine .choices button,.story #tests .choices button{padding:.32em .78em;min-height:44px}
+.story .medicine h3{font-size:1.64em}
+.story .medicine .result{margin-top:1.3em}
+.story .medicine .answer,.story #tests .answer{font-size:1em;min-height:0}
+.story #structure .visual,.story #tests[data-mode="4"] .visual{margin-bottom:1.2em;padding-bottom:42px;height:clamp(290px,91vw,550px)}
+.story #structure .plate,.story #tests[data-mode="4"] .plate{margin:0}
+.story #structure.examining .plate,.story #structure[data-mode="3"] .plate{width:128%;height:auto;margin:0 0 0 -10%}
+.story .inspect,.story .wall{bottom:0;margin:0}
+.story .wall button{font-size:clamp(12px,3.25vw,15px)}
+.story .readmore{gap:.2em 1em}
+.story #end{padding-left:1em}
+.story .response:not(:empty){margin-top:.85em}
+.story .readmore .plain{margin:0}
+.story #estimate{padding-inline:var(--edge)}
+.story #estimate .calculator{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.story #estimate .calculator>div{align-self:stretch}
+.story #estimate .orbit{width:min(55vw,272px)}
+.story #estimate .amount{font-size:min(15vw,74px)}
+.story #question{font-size:clamp(23px,6.2vw,31px)}
+.story #estimate .models{margin:18px auto 0}
+.story #estimate .models button{padding:.5em 1em;gap:.35em}
+.story #estimate .row{gap:.7em;min-height:63px}
+.story #estimate .lipids{display:grid;grid-template-columns:1fr 1fr auto;gap:.45em;padding-block:.6em;align-items:end}
+.story #estimate .lipids label,.story #estimate .kidney label{align-items:flex-start;flex-direction:column;font-size:.92em;gap:.3em}
+.story #estimate .kidney{display:grid;grid-template-columns:1fr 1fr;gap:1em;padding-block:.65em}
+.story #estimate .kidney label{display:grid;grid-template-columns:auto 1fr;align-items:center;justify-items:start;column-gap:.55em}
+.story #estimate .kidney small{grid-column:1/-1;font-size:12px}
+.story #estimate .num{height:42px!important}
+.story #estimate .therapy{gap:.4em}
+.story #estimate .check{gap:.4em}
+.story #estimate .pressure{display:grid;grid-template-columns:1fr auto;gap:.15em;padding-block:.65em .25em}
+.story #slider{grid-column:1/-1;grid-row:2}
+.story #estimate .periods button,.story #estimate .duo button{min-height:44px}
+.story #estimate .select-line{gap:.45em;flex-wrap:wrap}
+.story #estimate .select-line .micro{font-size:11px}
+.story #estimate select{font-size:16px;text-align-last:center;padding:0}
+.story #estimate #time-note{margin:.65em auto}
+.story #estimate #hint{padding:1em 0 .4em}
+.story #estimate .calc-actions{gap:.7em}
+.story #estimate .inputs{position:relative}
+.story .calcpin{position:sticky;display:flex;top:var(--head);z-index:2;background:var(--bg);padding:.6em 0;border-bottom:1px solid var(--line);color:var(--accent);font-weight:700}
+.story .calcpin:empty,.calcpin{display:none}
+#estimate .calcpin+div{border-top:0}
+@media(max-width:379px){
+ .story #estimate .row{font-size:13px;gap:.3em}
+ .story #estimate .models button{font-size:12px;padding-inline:.86em}
+ .story #estimate .duo button{min-width:39px}
+ .story #estimate #units{font-size:14px}
+ .story #estimate .pressure label,.story #estimate .basics label{gap:.35em}
+ .story #estimate .therapy{font-size:12px}
+ .story #estimate .lipids input.num{width:4.7em!important}
+ .story #estimate .calc-actions button,.story .medicine .plain{font-size:13px}
+ .story #end{padding-left:0}
+ .story #end:before{display:none}
+ .story #tests .readmore{justify-content:space-between;gap:0 1em}
+ .story #estimate .check{gap:.35em}
+}
+@media(min-width:710px){
+ .story #estimate .calculator{display:grid;grid-template-columns:51% 46%;column-gap:3%;row-gap:0}
+ .story #estimate .calculator .calc-title{align-self:end}
+ .story #estimate .calculator .inputs{align-self:start}
+ .story #estimate .calculator .readout{align-self:center}
+ .story #estimate .row{min-height:54px;font-size:clamp(12px,1.45vw,17px)}
+ .story #estimate .orbit{width:35vw}
+ .story #estimate .amount{font-size:8.45vw}
+ .story #estimate .models{margin:1em 0}
+ .story #estimate .models button{padding-inline:.86em}
+ .story #estimate .lipids input.num{width:5em!important}
+ .story #estimate #question{font-size:clamp(21px,2.8vw,38px)}
+ .story #estimate .select-line{display:flex;flex-wrap:wrap}
+ .story #estimate .calcpin{display:none}
+ .story .medicine .visual,.story #structure .visual,.story #tests[data-mode="4"] .visual{position:absolute;inset:0 0 0 47%;margin:auto 0;height:53vw;max-height:100%}
+ .story .medicine .plate{height:94%}
+ .story .medicine .choices button{font-size:var(--small)}
+ .story .medicine .answer,.story #tests .answer{font-size:.96em}
+ .story .inspect,.story .wall{bottom:1.3%}
+ .story .medicine .lead{margin-top:.86em}
+ .story .medicine .controls{margin-top:1.1em}
+ .story .medicine .result{margin-top:1em}
+ .story #tests .wall button{font-size:var(--small)}
+ .story #estimate .calc-title h2{font-size:5.25vw}
+}
+@media(min-width:1080px){
+ .story #estimate .pressure,.story #estimate .lipids,.story #estimate .kidney{display:flex;gap:.8em;align-items:center}
+ .story #estimate .lipids label,.story #estimate .kidney label{display:flex;flex-direction:row;align-items:center;gap:.6em}
+}
+@media(max-width:930px) and (min-width:801px){
+ html:not(.story) .inputs .row{font-size:12px;gap:6px}
+ html:not(.story) #estimate .kidney label{flex-wrap:wrap;gap:.35em}
+ html:not(.story) .edition{max-width:18vw}
+ html:not(.story) .dots button{width:2.8vw}
+}
+.mist,.orbit svg{pointer-events:none}
+#hundred{font-weight:700;color:var(--accent);margin:0 0 1em;position:relative;text-wrap:balance}
+#hundred:empty{display:none}
+#compare{flex-wrap:wrap}
+#estimate .calcpin{pointer-events:none}
+@media(min-width:710px) and (max-height:550px){
+ .story .medicine .visual,.story #structure .visual,.story #tests[data-mode="4"] .visual{position:sticky;top:var(--head);height:calc(100svh - var(--head));max-height:calc(100svh - var(--head));grid-column:2;grid-row:1/3;inset-inline:auto;margin:0}
+ .story .medicine{display:grid;grid-template-columns:45.5% 54.5%;grid-template-rows:auto 1fr;align-items:start}
+ .story .medicine .copy,.story .medicine .controls{grid-column:1}
+ .story #tests[data-mode="4"] .plate{max-width:96%;max-height:100%}
+ .story .medicine .visual .plate{flex:none}
+ .story .medicine .readmore{gap:.45em 1em}
+ .story #estimate .calculator .readout{align-self:start;position:sticky;top:calc(var(--head) + 8px)}
+ .story #estimate .orbit{width:clamp(105px,31svh,165px)}
+ .story #estimate .amount{font-size:clamp(26px,8svh,43px)}
+ .story #estimate .micro,.story #estimate #horizon{font-size:10px}
+ .story #estimate #question{font-size:19px;max-width:38ch}
+ .story #hundred{margin-bottom:.2em;font-size:12px}
+ .story #estimate #time-note{margin:.25em auto}
+ .story #estimate .select-line,.story #estimate .periods{gap:.4em}
+}
+@media(max-width:709px){
+ .story .medicine .controls,.story .calculator .inputs{scroll-margin-top:var(--head)}
+ .story .medicine .visual{margin-bottom:12px}
+ .story .medicine .detail,.story .medicine #end{font-size:clamp(12px,3.48vw,15px)}
+ .story .medicine .readmore{gap:0 .9em}
+ #estimate input,#estimate select{scroll-margin-top:calc(var(--head) + 76px)}
+}
