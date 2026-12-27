@@ -34,11 +34,13 @@ jobs:
       # Revert this workflow change to remove the extra publication.
       - uses: actions/checkout@v6
         with:
-          ref: 9a78a1f81192742eda8823fc5b8467dc81a45252
+          ref: 6a53284555fc2e8054a7c48282a8407335e18bfd
           path: reviewed
           persist-credentials: false
       - name: Add the pinned review under /prevention/ and preserve the existing lecture
         run: |
+          cat reviewed/film/part-* > reviewed/assets/verba-heart-intro.mp4
+          (cd reviewed && sha256sum -c film/intro.sha256)
           mkdir _site/prevention
           cp -r reviewed/{assets,review,index.html,show.js,visual.css} _site/prevention/
           git -C reviewed rev-parse HEAD > _site/prevention/revision.txt
@@ -67,7 +69,7 @@ jobs:
           URL: ${{ steps.deploy.outputs.page_url }}
         run: |
           set -eu
-          for file in index.html show.js visual.css assets/prevention.js assets/equations.js assets/prevention.css assets/drop.webp assets/carotid.webp review/index.html review/phone-vessel.jpg review/score.jpg; do
+          for file in index.html show.js visual.css assets/prevention.js assets/equations.js assets/prevention.css assets/drop.webp assets/carotid.webp assets/verba-heart-intro.mp4 review/index.html review/new-0.jpg review/phone-vessel.jpg review/score.jpg; do
             curl -fsSL --retry 6 --retry-delay 3 --retry-all-errors "${URL}prevention/$file?rev=$GITHUB_SHA" -o /tmp/live
             cmp "reviewed/$file" /tmp/live
           done
