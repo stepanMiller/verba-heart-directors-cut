@@ -34,7 +34,7 @@ jobs:
       # Revert this workflow change to remove the extra publication.
       - uses: actions/checkout@v6
         with:
-          ref: 6a53284555fc2e8054a7c48282a8407335e18bfd
+          ref: 4f0ec4a736ece70319f741f236f2d4f670c10118
           path: reviewed
           persist-credentials: false
       - name: Add the pinned review under /prevention/ and preserve the existing lecture
