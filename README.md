@@ -25,9 +25,9 @@
 
 ## Проверка и возврат
 
-Запуск из корня ветки через `python3 -m http.server 8000`. Для проверки математики выполните `node tests/calculators.cjs`. Интеграционные тесты и состав публикации доступны в [.github/workflows/qa.yml](.github/workflows/qa.yml). Мобильные размеры имитируются в браузерах. Физические iPhone и iPad не проверялись.
+Запуск из корня ветки через `python3 -m http.server 8000`. Для проверки математики выполните `node tests/calculators.cjs`. Интеграционные тесты доступны в [.github/workflows/qa.yml](.github/workflows/qa.yml). Мобильные размеры имитируются в браузерах. Физические iPhone и iPad не проверялись.
 
-Ветка review/prevention-diagnostics основана на [4c6a529](https://github.com/stepanMiller/verba-heart-directors-cut/tree/4c6a529d6be8d192676a83cc91f5606d1c27f23e). Сборка Pages копирует действующий корень из main без изменений и добавляет каталог prevention. Эта публикация каталога действует до следующей сборки Pages. Повторная публикация из main возвращает исходный состав сайта. Для восстановления расширенного просмотра повторите успешный запуск ветки review. Репозиторий verba-heart-lab и Яндекс Облако не используются для записи.
+[Результаты независимой проверки](QA.md). Ветка review/prevention-diagnostics основана на [4c6a529](https://github.com/stepanMiller/verba-heart-directors-cut/tree/4c6a529d6be8d192676a83cc91f5606d1c27f23e). Публикацию выполняет [конфигурация Pages](https://github.com/stepanMiller/verba-heart-directors-cut/pull/1) из разрешённой ветки main. В ней закреплён статический снимок версии [9a78a1f](https://github.com/stepanMiller/verba-heart-directors-cut/tree/9a78a1f81192742eda8823fc5b8467dc81a45252). Файлы исходной лекции в корне сохранены. Изменения в review-ветке автоматически не публикуются. Для снятия дополнительного каталога достаточно отменить единственное изменение конфигурации из PR №1 и повторить выпуск. Репозиторий verba-heart-lab и Яндекс Облако не использовались для записи.
 
 ## Clinical
 
