@@ -267,3 +267,41 @@
  .story .medicine .readmore{gap:0 .9em}
  #estimate input,#estimate select{scroll-margin-top:calc(var(--head) + 76px)}
 }
+/* A portrait tablet has enough vertical space to show one larger focal image. */
+@media(min-width:710px) and (max-aspect-ratio: 4/5){
+ .story #estimate .calculator{display:flex;flex-direction:column;align-items:stretch;max-width:760px;width:100%;margin-inline:auto;gap:20px}
+ .story #estimate .calculator>div{width:100%;align-self:stretch}
+ .story #estimate .calc-title h2{font-size:7.4vw}
+ .story #estimate .models{margin-bottom:0}
+ .story #estimate .calculator .readout{display:grid;grid-template-columns:44% 56%;grid-template-rows:1fr auto 1fr;align-items:center}
+ .story #estimate .orbit{width:95%;grid-row:1/4}
+ .story #estimate #question{font-size:clamp(25px,3.5vw,39px);align-self:end;margin-top:0}
+ .story #estimate .read-options{align-self:start}
+ .story #estimate .row{font-size:clamp(15px,1.9vw,20px);min-height:68px}
+ .story #estimate .pressure,.story #estimate .lipids,.story #estimate .kidney{display:flex;gap:1em;align-items:center}
+ .story #estimate .lipids label,.story #estimate .kidney label{display:flex;flex-direction:row;align-items:center;gap:.55em}
+ .story #estimate :is(#hint,#time-note,#alert,.models button,.calc-actions button,#hundred){font-size:clamp(15px,1.9vw,20px)}
+ .story .medicine{padding:5vw 7.5vw 6vw;align-items:center}
+ .story .medicine .copy,.story .medicine .controls{width:100%;margin:0}
+ .story .medicine .copy .lead{font-size:clamp(18px,2.15vw,22px);max-width:54ch;margin-top:.8em}
+ .story .medicine .visual,.story #structure .visual,.story #tests[data-mode="4"] .visual{position:relative;inset:auto;width:100vw;height:clamp(380px,52vw,575px);margin:1vw 0 2vw}
+ .story .medicine .visual .plate{height:100%;width:auto}
+ .story #structure.examining .plate,.story #structure[data-mode="3"] .plate{height:auto;width:96%;margin-block:0}
+ .story #tests[data-mode="4"] .plate{width:65%;height:auto}
+ .story #tests .choices button,.story .medicine .choices button,.story .medicine .plain{font-size:clamp(15px,1.9vw,20px);min-height:46px}
+ .story .medicine .result{margin-top:2.5vw}
+ .story .medicine .level{font-size:13px}
+ .story .medicine h3,.story #tests h3{font-size:4vw}
+ .story .medicine .answer,.story #tests .answer{font-size:clamp(17px,2.2vw,22px);max-width:65ch}
+ .story #tests .response{font-size:16px}
+}
+html.still #structure[data-mode="2"] .plate:before{display:none}
+#tests[data-mode="6"] .plate{opacity:.84}
+.beats{background:transparent;isolation:isolate;padding:.5em .75em;box-shadow:none;font-weight:700}
+.beats:before{content:"";position:absolute;z-index:-1;inset:-48% -22%;background:radial-gradient(ellipse 52% 53%,var(--bg) 26%,#faf6eff7 51%,#faf6efad 68%,transparent)}
+.intervals{border-top:1px solid;border-right:0;position:relative;margin:1.5em 0 .4em}
+.intervals span{position:relative;border:0;font-size:1.2em;padding-top:.75em}
+.intervals span:before,.intervals:after{content:"";position:absolute;left:0;top:-.04em;width:.65em;height:.65em;border-radius:50%;background:var(--accent);transform:translate(-50%,-50%);box-shadow:0 0 0 .22em #a31d2a1c;animation:beat var(--period) var(--delay,0s) infinite ease-out}
+.intervals:after{left:100%;animation-delay:calc(var(--period) - 1250ms);font-size:1.2em}
+@keyframes beat{0%,17%,100%{box-shadow:0 0 0 .2em #a31d2a12}6%{box-shadow:0 0 0 .56em #a31d2a3a}}
+@media(max-width:709px){.beats{width:79%}}

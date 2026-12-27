@@ -118,13 +118,18 @@ $('.dots').innerHTML=nav;
 function tone(){
  document.body.classList.toggle('dark',sections[now]?.classList.contains('night'));
 }
+let storyWidth=innerWidth, rotating=false;
 function sync(){
  frame=0;
+ if(rotating||(root.classList.contains('story')&&Math.abs(innerWidth-storyWidth)>96))return;
  let i=0;
  sections.forEach((s,k)=>{if(s.getBoundingClientRect().top<innerHeight*.47)i=k});
  const doc=document.documentElement;
  doc.style.setProperty('--read',Math.min(1,Math.max(0,scrollY/Math.max(1,doc.scrollHeight-innerHeight))));
- if(now===i)return;
+ if(now===i){
+  if(!moving&&(!anchor||initialResolved)&&location.hash&&location.hash!=='#'+sections[i].id)history.replaceState(null,'','#'+sections[i].id);
+  return;
+ }
  now=i;tone();$('#current').textContent=pad(i+1);$('#prev').disabled=i===0;
  label($('#next'),i===sections.length-1?'Вернуться к обложке':'Следующая сцена');
  $('#next').textContent=i===sections.length-1?'К началу':'Далее';
@@ -141,10 +146,22 @@ function go(i){
  if(still)sync();
  clearTimeout(timer);timer=setTimeout(()=>{moving=false;sync()},900);
 }
+let rotationFrame;
 function layout(){
- const before=root.classList.contains('story');root.classList.toggle('story',useStory());
- if(before!==useStory()&&now>=0)sections[now].scrollIntoView({block:'start',behavior:'instant'});
- if(artist)draw();sync()
+ const before=root.classList.contains('story'),story=useStory();
+ const change=before!==story||(story&&Math.abs(innerWidth-storyWidth)>96);
+ root.classList.toggle('story',story);
+ storyWidth=innerWidth;
+ if(change&&now>=0){
+  const active=sections[now];
+  rotating=true;
+  clearTimeout(timer);moving=false;
+  cancelAnimationFrame(rotationFrame);
+  const restore=()=>active.scrollIntoView({block:'start',behavior:'instant'});
+  restore();
+  rotationFrame=requestAnimationFrame(()=>{restore();rotating=false;sync()});
+ }
+ if(artist)draw();sync();
 }
 layout();
 window.addEventListener('resize',layout);

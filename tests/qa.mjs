@@ -36,6 +36,15 @@ async function testView([w,h,m]){
   assert.equal(await loc('.dots button').count(),ids.length)
   assert.equal(await p.evaluate(()=>document.querySelectorAll('[id]').length-new Set([...document.querySelectorAll('[id]')].map(el=>el.id)).size),0,'Duplicate IDs')
   if(m)assert.equal(await loc('html').evaluate(el=>getComputedStyle(el).scrollSnapType),'none','Mobile scroll snap')
+  const capability=()=>p.evaluate(()=>({touch:navigator.maxTouchPoints,coarse:matchMedia('(pointer:coarse)').matches,story:document.documentElement.classList.contains('story')}))
+  const inputMode=await capability()
+  if(m){
+    console.log(w,'touch environment',inputMode)
+    assert.ok(inputMode.story&&(inputMode.touch>0||inputMode.coarse),'No touch capability')
+    await loc('#index').tap()
+    await loc('dialog[open] #exit').tap()
+    await loc('dialog').waitFor({state:'hidden'})
+  }
   const heights=[]
   const waitAt=async id=>{
     await p.waitForFunction(([id,index])=>Math.abs(document.getElementById(id).getBoundingClientRect().top)<=2
@@ -60,7 +69,7 @@ async function testView([w,h,m]){
       await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true)))))
       await shot(j?'-part'+(j+1):'')
     }
-    assert.ok(await p.evaluate(()=>navigator.maxTouchPoints>0&&document.documentElement.classList.contains('story')),'Touch emulation changed while capturing '+ids[i])
+    assert.deepEqual(await capability(),inputMode,'Touch emulation changed while capturing '+ids[i])
   }
   const close=async()=>{
     await loc('dialog[open] #exit').click()
@@ -317,8 +326,46 @@ async function playback(){
     console.log('Normal motion, direct URL, pause/resume, animated navigation passed')
   }finally{await p.close()}
 }
+async function rotate(){
+  const portrait={width:390,height:844},landscape={width:844,height:390}
+  const p=await browser.newPage({viewport:portrait,hasTouch:true,isMobile:true,reducedMotion:'reduce',deviceScaleFactor:1})
+  p.setDefaultTimeout(5000)
+  p.on('pageerror',e=>errors.push(['rotation',e.message]))
+  const at=async id=>{
+    await p.waitForFunction(([id,index])=>{
+      const scene=document.elementFromPoint(innerWidth/2,Math.min(180,innerHeight/2))?.closest('section')
+      return scene?.id===id&&Number(document.querySelector('#current').textContent)===index
+    },[id,ids.indexOf(id)+1])
+    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Overflow after rotating '+id)
+  }
+  try{
+    await p.goto(url+'#estimate')
+    await p.evaluate(()=>document.fonts.ready)
+    await at('estimate')
+    await p.locator('#age').fill('75')
+    await p.locator('#age').blur()
+    for(const id of ['estimate','stroke','labs','structure','tests']){
+      await p.locator('#'+id).evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}))
+      await at(id)
+      for(const viewport of [landscape,portrait]){
+        await p.setViewportSize(viewport)
+        // Check after the resize event and the next rendering cycle,
+        // not while the old dimensions still report the right chapter.
+        await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true)))))
+        await at(id)
+      }
+    }
+    assert.equal(await p.locator('#age').inputValue(),'75')
+    assert.equal((await p.locator('#model').textContent()).trim(),'SCORE2-OP')
+    console.log('Portrait to landscape and back passed on 5 scenes, form values retained')
+  }catch(e){
+    console.error('Rotation failed at',p.url(),p.viewportSize())
+    throw e
+  }finally{await p.close()}
+}
 try{
   for(const view of views)await testView(view)
   await playback()
+  await rotate()
 }finally{await browser.close();server.kill()}
 if(errors.length){console.log(JSON.stringify(errors));process.exitCode=1}

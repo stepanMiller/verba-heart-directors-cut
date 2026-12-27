@@ -155,6 +155,11 @@ const mark=(key,value)=>document.querySelectorAll('[data-'+key+']').forEach(b=>{
 });
 const num=(n,d=1)=>n.toFixed(d).replace('.',',');
 const pct=x=>x<.0005?'&lt;0,1':num(100*x);
+function frequency(x){
+ const n=Number((100*x).toFixed(1).replace('.',''));
+ if(!n)return 'менее чем у одного из 1 000';
+ return n%10===0?'примерно у '+n/10+' из 100':'примерно у '+n+' из 1 000';
+}
 const question=[
   'Риск первого сердечно-сосудистого события, включая сердечную недостаточность',
   'Риск инфаркта, смерти от ишемической болезни сердца или инсульта',
@@ -189,7 +194,7 @@ function render(){
   mark('years',years);
   if(Number.isFinite(p.sbp)) byId('slider').value=p.sbp;
   byId('slider').style.setProperty('--x',((+byId('slider').value-90)/110*100)+'%');
-  byId('hint').textContent=aha?'Для примера заданы рСКФ, ИМТ, статус диабета и терапии. '+(endpoint===2?'Липиды и статин в расчёт СН не входят.':'ИМТ влияет только на прогноз сердечной недостаточности.'):'SCORE2 в 40–69 лет, SCORE2-OP в 70–89 лет. Исходные липиды до терапии. Исключены диабет, хроническая болезнь почек и семейная гиперхолестеринемия.';
+  byId('hint').textContent=aha?'Данные о работе почек, ИМТ, диабете и лечении условны. '+(endpoint===2?'Липиды и статин в расчёт СН не входят.':'ИМТ влияет только на прогноз сердечной недостаточности.'):'SCORE2 в 40–69 лет, SCORE2-OP в 70–89 лет. Исходные липиды до терапии. Исключены диабет, хроническая болезнь почек и семейная гиперхолестеринемия.';
   byId('hint').textContent='Без установленных сердечно-сосудистых заболеваний. '+byId('hint').textContent;
   byId('model').textContent=aha?'PREVENT-'+['CVD','ASCVD','HF'][endpoint]:byId('esc-tab').textContent;
   byId('alert').hidden=!r.error;
@@ -216,8 +221,8 @@ function render(){
   byId('point').style.transform='rotate('+(360*v)+'deg)';
   byId('value').innerHTML=bad?'<span class="oops">Проверьте<br>данные</span>':pct(v)+'<span>%</span>';
   byId('horizon').textContent=bad?'':('за '+(aha?years:10)+' лет');
-  const hundred=Math.round(v*100);
-  byId('hundred').textContent=bad?'':(hundred?'Примерно у '+hundred+' из 100':'Менее чем у одного из 100')+' с похожими данными';
+  const count=frequency(v);
+  byId('hundred').textContent=bad?'':count[0].toUpperCase()+count.slice(1)+' человек с похожими данными';
   $('.calcpin').textContent=bad?byId('alert').textContent:byId('model').textContent+' · '+byId('horizon').textContent+' · '+byId('value').textContent;
   if(!aha&&!bad){
     const alt=p.region===3?0:3;
@@ -258,8 +263,7 @@ const withoutHeading=html=>html.replace(/^<h2[^>]*>.*?<\/h2>/,'');
 byId('howRisk').onclick=()=>{
  const r=kind==='esc'?score2(p):prevent(p);
  const value=r.error?0:kind==='esc'?r.ten:(years===30?r.thirty:r.ten)[endpoint];
- const amount=Math.round(100*value);
- const count=amount===0?'менее чем у одного из 100':'примерно у '+amount+' из 100';
+ const count=frequency(value);
  const example=r.error?'':`<p class="recap">В этом примере за ${kind==='esc'?10:years} лет такое событие ожидается ${count} людей с похожими данными.</p>`;
  show('Как читать результат','<div class="reading">'+example+withoutHeading(notes[0])+'</div>');
 };
@@ -290,7 +294,14 @@ const pathways=[
 ];
 const wall=$('#tests .wall'),beats=$('#tests .beats'),inspect=$('#structure .inspect');
 const lengths=[810,865,830,790];
-$('.intervals').innerHTML=lengths.map(ms=>'<span style="flex:'+ms+'">'+ms+'</span>').join('');
+const cycle=lengths.reduce((sum,ms)=>sum+ms,0);
+$('.intervals').style.setProperty('--period',(cycle+1250)+'ms');
+let delay=0;
+$('.intervals').innerHTML=lengths.map(ms=>{
+  const marker='<span style="flex:'+ms+';--delay:'+delay+'ms">'+ms+'</span>';
+  delay+=ms;
+  return marker;
+}).join('');
 function focusWall(value){
  const s=$('#tests');
  s.dataset.stiff=value;
