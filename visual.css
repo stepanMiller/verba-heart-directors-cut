@@ -79,8 +79,9 @@ button[aria-pressed=true]:is(.switch *,.choices *){color:var(--bg);background:va
 @keyframes flow{to{stroke-dashoffset:-168}}
 #risk .plate,#tests .plate{width:min(54vw,79dvh)}
 #risk .plate:after,#tests .plate:after{background:radial-gradient(ellipse closest-side,transparent 56%,var(--bg) 101%)}
-#risk .choices button:before{content:'+';font-size:1.15em}
-#risk .choices button[aria-pressed=true]:before{content:'✓'}
+#risk .risk-icon{width:1.12em;height:1.12em;flex:none;stroke-width:1.65}
+#risk .risk-icon.checkmark,#risk [aria-pressed=true] .risk-icon.add{display:none}
+#risk [aria-pressed=true] .risk-icon.checkmark{display:block}
 #risk .choices button{padding:0 .95em;gap:.4em}
 .legend{position:absolute;bottom:13%;z-index:1;color:var(--accent);text-align:center;letter-spacing:.12em}
 .scale{display:flex;flex-wrap:wrap;justify-content:space-between;font-size:var(--small);font-weight:700;margin-top:1.1em}

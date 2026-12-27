@@ -35,6 +35,12 @@ async function testView([w,h,m]){
   assert.equal(await loc('html').evaluate(el=>el.classList.contains('story')),m)
   assert.equal(await loc('.dots button').count(),ids.length)
   assert.equal(await p.evaluate(()=>document.querySelectorAll('[id]').length-new Set([...document.querySelectorAll('[id]')].map(el=>el.id)).size),0,'Duplicate IDs')
+  // SVG-only affordances; no emoji or Unicode arrow glyphs in the lecture UI.
+  assert.ok(await p.evaluate(()=>!/[\u2190-\u21ff\u27f0-\u27ff\u{1f300}-\u{1faff}\u27a1\ufe0f]/u.test(document.body.innerText)))
+  assert.equal(await loc('#estimate .dropdown .select-chevron').count(),3)
+  assert.equal(await loc('#risk .risk-icon').count(),8)
+  assert.equal(await loc('#risk [aria-pressed=true] .checkmark').count(),1)
+  assert.equal(await loc('#region').evaluate(el=>getComputedStyle(el).appearance),'none')
   if(m)assert.equal(await loc('html').evaluate(el=>getComputedStyle(el).scrollSnapType),'none','Mobile scroll snap')
   const capability=()=>p.evaluate(()=>({touch:navigator.maxTouchPoints,coarse:matchMedia('(pointer:coarse)').matches,story:document.documentElement.classList.contains('story')}))
   const inputMode=await capability()

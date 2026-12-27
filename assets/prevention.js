@@ -345,7 +345,7 @@ for(const [id,key,group,initial,views] of pathways){
    const explanation=copy.map(([label,text])=>'<dt>'+label+'</dt><dd>'+text+'</dd>').join('');
    const additional=withoutHeading(notes[group+1]);
    const split=additional.indexOf('<h4>Источники');
-   show(method,'<div class="reading"><p class="level">'+level+'</p><dl>'+explanation+'</dl><details><summary>Как врач выбирает исследования</summary>'+additional.slice(0,split)+'</details><details><summary>Источники</summary>'+additional.slice(split).replace('<h4>Источники</h4>','')+'</details></div>');
+   show(method,'<div class="reading"><p class="level">'+level+'</p><dl>'+explanation+'</dl><details><summary>Как врач выбирает исследования<svg class="disclosure-chevron" aria-hidden="true" focusable="false"><use href="#chevron-down"/></svg></summary>'+additional.slice(0,split)+'</details><details><summary>Источники<svg class="disclosure-chevron" aria-hidden="true" focusable="false"><use href="#chevron-down"/></svg></summary>'+additional.slice(split).replace('<h4>Источники</h4>','')+'</details></div>');
   };
  },initial);
 }

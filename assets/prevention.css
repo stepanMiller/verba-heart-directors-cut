@@ -113,7 +113,11 @@
 .reading summary{padding:.9em 0;cursor:pointer;color:var(--accent);font-weight:700}
 .reading details[open]{padding-bottom:1.1em}
 .reading a{display:block;font-size:.92em;margin-top:.7em}
+.reading summary{display:flex;align-items:center;justify-content:space-between;gap:.65em;list-style:none}
 .reading summary::marker{content:""}
+.reading summary::-webkit-details-marker{display:none}
+.reading .disclosure-chevron{width:1.1em;height:1.1em;flex:none;transition:transform .2s}
+.reading details[open] .disclosure-chevron{transform:rotate(180deg)}
 @media(max-width:1150px),(max-height:780px){
  html:not(.story) #estimate{padding-inline:5.1vw}
  html:not(.story) .medicine h2{font-size:calc(4.75*var(--u))}
@@ -312,3 +316,10 @@ html.still #structure[data-mode="2"] .plate:before{display:none}
  .story #structure.examining .plate,.story #structure[data-mode="3"] .plate{aspect-ratio:1.66}
  .story #structure.examining .plate img,.story #structure[data-mode="3"] .plate img{object-position:74% center}
 }
+
+/* Consistent vector control affordances; suppress platform-drawn drop-down arrows. */
+#estimate .dropdown{position:relative;display:inline-flex;align-items:center;min-width:0}
+#estimate .dropdown select{appearance:none;-webkit-appearance:none;background-image:none;padding-inline:.12em 1.3em;text-align-last:center;min-width:0}
+#estimate .select-chevron{position:absolute;right:.06em;width:1em;height:1em;stroke-width:1.65;color:var(--accent);pointer-events:none}
+.story #estimate .dropdown select{padding-inline:.12em 1.3em}
+@media(max-width:379px){.story #estimate .dropdown select{padding-inline:0 1.05em}#estimate #units+.select-chevron{width:.8em}}
