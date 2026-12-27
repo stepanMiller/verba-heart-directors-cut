@@ -305,3 +305,10 @@ html.still #structure[data-mode="2"] .plate:before{display:none}
 .intervals:after{left:100%;animation-delay:calc(var(--period) - 1250ms);font-size:1.2em}
 @keyframes beat{0%,17%,100%{box-shadow:0 0 0 .2em #a31d2a12}6%{box-shadow:0 0 0 .56em #a31d2a3a}}
 @media(max-width:709px){.beats{width:79%}}
+/* The mask belongs to the plate, so keep both vertical fades inside the visible stage. */
+.story #structure.examining .plate,.story #structure[data-mode="3"] .plate{height:100%;width:auto;aspect-ratio:1.4;max-width:115%;margin:0}
+.story #structure.examining .plate img,.story #structure[data-mode="3"] .plate img{object-position:88% center}
+@media(min-width:710px) and (max-aspect-ratio:4/5){
+ .story #structure.examining .plate,.story #structure[data-mode="3"] .plate{aspect-ratio:1.66}
+ .story #structure.examining .plate img,.story #structure[data-mode="3"] .plate img{object-position:74% center}
+}

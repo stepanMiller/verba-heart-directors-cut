@@ -146,7 +146,16 @@ function go(i){
  if(still)sync();
  clearTimeout(timer);timer=setTimeout(()=>{moving=false;sync()},900);
 }
-let rotationFrame;
+let rotationFrame, rotationTimer;
+function releaseOrientation(){
+ if(!rotating)return;
+ cancelAnimationFrame(rotationFrame);
+ clearTimeout(rotationTimer);
+ rotating=false;
+ sync();
+}
+// Never fight a new gesture, or a presenter who has already moved on.
+for(const ev of ['pointerdown','keydown','touchstart','wheel'])window.addEventListener(ev,releaseOrientation,{passive:true,capture:true});
 function layout(){
  const before=root.classList.contains('story'),story=useStory();
  const change=before!==story||(story&&Math.abs(innerWidth-storyWidth)>96);
@@ -157,9 +166,16 @@ function layout(){
   rotating=true;
   clearTimeout(timer);moving=false;
   cancelAnimationFrame(rotationFrame);
-  const restore=()=>active.scrollIntoView({block:'start',behavior:'instant'});
+  clearTimeout(rotationTimer);
+  const restore=()=>{
+   const bar=story?$('header').getBoundingClientRect().bottom:0;
+   const desired=Math.max(0,Math.round(scrollY+active.getBoundingClientRect().top-bar));
+   if(Math.abs(scrollY-desired)>1)window.scrollTo({top:desired,behavior:'instant'});
+  };
   restore();
-  rotationFrame=requestAnimationFrame(()=>{restore();rotating=false;sync()});
+  // WebKit can restore a proportional scroll offset after its first resize frame.
+  rotationFrame=requestAnimationFrame(()=>{restore();rotationFrame=requestAnimationFrame(restore)});
+  rotationTimer=setTimeout(()=>{restore();releaseOrientation()},220);
  }
  if(artist)draw();sync();
 }

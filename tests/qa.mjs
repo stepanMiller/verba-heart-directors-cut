@@ -352,6 +352,8 @@ async function rotate(){
         // Check after the resize event and the next rendering cycle,
         // not while the old dimensions still report the right chapter.
         await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true)))))
+        await p.waitForTimeout(330)
+        console.log('Rotating',id,viewport.width,await p.evaluate(()=>[innerWidth,innerHeight,scrollY,location.hash,document.elementFromPoint(innerWidth/2,175)?.closest('section')?.id]))
         await at(id)
       }
     }
@@ -360,12 +362,14 @@ async function rotate(){
     console.log('Portrait to landscape and back passed on 5 scenes, form values retained')
   }catch(e){
     console.error('Rotation failed at',p.url(),p.viewportSize())
+    console.error('geometry',await p.evaluate(()=>[...document.querySelectorAll('main section')].map(e=>[e.id,Math.round(e.getBoundingClientRect().top)])))
+    await p.screenshot({path:path.join(out,'rotation-failure.jpg')})
     throw e
   }finally{await p.close()}
 }
 try{
+  await rotate()
   for(const view of views)await testView(view)
   await playback()
-  await rotate()
 }finally{await browser.close();server.kill()}
 if(errors.length){console.log(JSON.stringify(errors));process.exitCode=1}

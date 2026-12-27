@@ -28,3 +28,61 @@ jobs:
           name: screenshots-${{ matrix.engine }}
           path: runs
           retention-days: 7
+  publish-review:
+    if: github.ref == 'refs/heads/review/prevention-diagnostics' && github.event_name == 'push'
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}prevention/
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          path: existing
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: candidate
+          persist-credentials: false
+      - name: Preserve the current root and stage a separate directory
+        run: |
+          set -eu
+          mkdir -p _site/prevention
+          cp -r existing/{assets,review,index.html,show.js,visual.css} _site/
+          cp -r candidate/{assets,review,index.html,show.js,visual.css} _site/prevention/
+          diff -qr existing/assets _site/assets
+          diff -qr existing/review _site/review
+          for file in index.html show.js visual.css; do cmp "existing/$file" "_site/$file"; done
+          test -s _site/prevention/assets/equations.js
+          grep -q 'id="estimate"' _site/prevention/index.html
+          test "$(grep -o '<img ' _site/prevention/review/index.html | wc -l)" -eq 26
+          echo "$GITHUB_SHA" > _site/prevention/revision.txt
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
+        id: deploy
+      - name: Verify published pages, scripts, images and original root
+        env:
+          URL: ${{ steps.deploy.outputs.page_url }}
+        run: |
+          set -eu
+          curl -fsSL --retry 6 --retry-delay 4 --retry-all-errors "${URL}prevention/revision.txt?build=$GITHUB_SHA" | grep -q "$GITHUB_SHA"
+          for file in index.html show.js visual.css review/index.html assets/equations.js assets/prevention.js assets/prevention.css assets/drop.webp assets/carotid.webp review/score.jpg review/tablet-labs.jpg; do
+            curl -fsSL --retry 5 --retry-delay 4 --retry-all-errors "${URL}prevention/${file}?build=$GITHUB_SHA" -o /tmp/deployed
+            cmp "candidate/$file" /tmp/deployed
+          done
+          curl -fsSL --retry 5 --retry-delay 4 --retry-all-errors "${URL}?build=$GITHUB_SHA" -o /tmp/root
+          cmp existing/index.html /tmp/root
+          echo "Review live at ${URL}prevention/"
